@@ -81,6 +81,7 @@ it stays there until the next reload. Set `map_interactive: true` for a
 dashboard people use by hand, and consider `map_reload_minutes` to bring a
 touched map back to its configured framing on a schedule.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 The built card is delivered two ways, and HACS accepts either: as an
@@ -101,6 +102,7 @@ the committed file ever drifts from a fresh build of the source.
 **Manual:** download `weatherwise-card.js` from the latest release into
 `config/www/`, then add `/local/weatherwise-card.js` as a dashboard
 resource of type JavaScript module.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
