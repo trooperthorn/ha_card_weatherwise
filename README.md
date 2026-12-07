@@ -89,7 +89,12 @@ asset named `weatherwise-card.js` on each GitHub Release, and as a
 committed `dist/weatherwise-card.js` in the repository tree. CI fails if
 the committed file ever drifts from a fresh build of the source.
 
-**HACS (custom repository):**
+**Marketplace (Home Assistant 2026.11 and later):** install the card
+from the Marketplace, which replaces HACS on these versions:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=ha_card_weatherwise&category=plugin)
+
+**HACS (custom repository), Home Assistant before 2026.11:**
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=trooperthorn&repository=ha_card_weatherwise&category=plugin)
 
