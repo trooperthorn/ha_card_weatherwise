@@ -81,6 +81,7 @@ it stays there until the next reload. Set `map_interactive: true` for a
 dashboard people use by hand, and consider `map_reload_minutes` to bring a
 touched map back to its configured framing on a schedule.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 The built card is delivered two ways, and HACS accepts either: as an
@@ -88,7 +89,12 @@ asset named `weatherwise-card.js` on each GitHub Release, and as a
 committed `dist/weatherwise-card.js` in the repository tree. CI fails if
 the committed file ever drifts from a fresh build of the source.
 
-**HACS (custom repository):**
+**Marketplace (Home Assistant 2026.11 and later):** install the card
+from the Marketplace, which replaces HACS on these versions:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=ha_card_weatherwise&category=plugin)
+
+**HACS (custom repository), Home Assistant before 2026.11:**
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=trooperthorn&repository=ha_card_weatherwise&category=plugin)
 
@@ -101,6 +107,7 @@ the committed file ever drifts from a fresh build of the source.
 **Manual:** download `weatherwise-card.js` from the latest release into
 `config/www/`, then add `/local/weatherwise-card.js` as a dashboard
 resource of type JavaScript module.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
