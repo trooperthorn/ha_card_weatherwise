@@ -45,7 +45,7 @@ want 8 or 10.
 | `alerts_refresh_minutes` | Alert poll interval, default 5, minimum 2. Each poll downloads the country feed (about 650 KB) plus one small geometry request per new candidate warning. |
 | `alerts_max` | How many matched alerts render, most severe first; the status line still counts all of them. |
 | `alerts_include_outlooks` | Also show Hazardous Weather Outlooks, Hydrologic Outlooks, and Short Term Forecasts. Off by default; they are routine. |
-| `alert_zones` | NWS UGC codes for the point (`TXZ133` zone, `TXC139` county), as a list or one comma separated string. A listed code matches a warning without a polygon lookup. Find yours on the NWS zone maps; the card does not derive them. |
+| `alert_zones` | NWS UGC codes for the point (`TXZ119` zone, `TXC113` county), as a list or one comma separated string. A listed code matches a warning without a polygon lookup. Find yours on the NWS zone maps; the card does not derive them. |
 | `alert_country` | The token in the feed path, `USA` by default. Nothing else is verified. |
 
 ## Reading the status line

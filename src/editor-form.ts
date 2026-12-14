@@ -270,7 +270,7 @@ const HELPERS: Record<string, string> = {
   alerts_include_outlooks:
     "Off by default: Hazardous Weather Outlooks, Hydrologic Outlooks, and Short Term Forecasts are routine products, not hazards.",
   alert_zones:
-    "NWS UGC codes for this point, comma separated, such as TXZ133 or TXC139. A listed code matches without a polygon lookup; leave empty to rely on the polygon test alone.",
+    "NWS UGC codes for this point, comma separated, such as TXZ119 or TXC113. A listed code matches without a polygon lookup; leave empty to rely on the polygon test alone.",
   alert_country: "The country token in the feed path. Only USA is verified.",
   view: "Metro centers tightly on the point; State pulls back to the whole state. Set zoom to override.",
   map_interactive:

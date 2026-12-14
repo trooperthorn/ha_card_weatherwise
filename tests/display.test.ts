@@ -4,33 +4,33 @@ import { formatAge, formatHour, formatTime, round } from "../src/format";
 import { mapUrl, parseMapUrl } from "../src/map-url";
 
 describe("mapUrl", () => {
-  const base = { map_latitude: 32.391, map_longitude: -96.7, zoom: 5.79, map_mode: "RADAR", map_params: {} };
+  const base = { map_latitude: 32.7767, map_longitude: -96.797, zoom: 5.79, map_mode: "RADAR", map_params: {} };
 
   it("reproduces the handoff URL for the state view when the app UI is shown", () => {
     expect(mapUrl({ ...base, map_ui: true, map_autoplay: false })).toBe(
-      "https://web.weatherwise.app/#map=5.79/32.391/-96.7&m=RADAR",
+      "https://web.weatherwise.app/#map=5.79/32.7767/-96.797&m=RADAR",
     );
   });
   it("hides the app UI and starts playback by default", () => {
     expect(mapUrl({ ...base, map_ui: false, map_autoplay: true })).toBe(
-      "https://web.weatherwise.app/#map=5.79/32.391/-96.7&m=RADAR&ui=0&autoplay=1",
+      "https://web.weatherwise.app/#map=5.79/32.7767/-96.797&m=RADAR&ui=0&autoplay=1",
     );
   });
   it("trims coordinate noise", () => {
     expect(
-      mapUrl({ map_latitude: 32.39100004, map_longitude: -96.70000001, zoom: 9, map_mode: "RADAR", map_params: {}, map_ui: true, map_autoplay: false }),
-    ).toBe("https://web.weatherwise.app/#map=9/32.391/-96.7&m=RADAR");
+      mapUrl({ map_latitude: 32.77670004, map_longitude: -96.79700001, zoom: 9, map_mode: "RADAR", map_params: {}, map_ui: true, map_autoplay: false }),
+    ).toBe("https://web.weatherwise.app/#map=9/32.7767/-96.797&m=RADAR");
   });
 });
 
 describe("map modes and parameters", () => {
-  const base = { map_latitude: 32.391, map_longitude: -96.7, zoom: 6, map_ui: false, map_autoplay: true };
+  const base = { map_latitude: 32.7767, map_longitude: -96.797, zoom: 6, map_ui: false, map_autoplay: true };
 
   it("emits allowlisted parameters in a fixed order between the mode and the card flags", () => {
     expect(
       mapUrl({ ...base, map_mode: "MODEL", map_params: { mp: "REFC_0_atmosphere_instant", mid: "HRRR", mr: "CONUS" } }),
     ).toBe(
-      "https://web.weatherwise.app/#map=6/32.391/-96.7&m=MODEL&mid=HRRR&mr=CONUS&mp=REFC_0_atmosphere_instant&ui=0&autoplay=1",
+      "https://web.weatherwise.app/#map=6/32.7767/-96.797&m=MODEL&mid=HRRR&mr=CONUS&mp=REFC_0_atmosphere_instant&ui=0&autoplay=1",
     );
   });
 

@@ -11,7 +11,7 @@ interface LovelaceCardElement extends HTMLElement {
   hass: unknown;
 }
 
-const POINT = { latitude: 32.391, longitude: -96.7 };
+const POINT = { latitude: 32.7767, longitude: -96.797 };
 
 const scenarios: Record<string, unknown[]> = {
   "two views": [
@@ -105,7 +105,7 @@ const scenarios: Record<string, unknown[]> = {
       title: "Alerts by zone",
       show_map: false,
       show_hourly: false,
-      alert_zones: "TXZ133, TXC139",
+      alert_zones: "TXZ119, TXC113",
       ...POINT,
     },
   ],

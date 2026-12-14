@@ -212,13 +212,13 @@ function zones(obj: Record<string, unknown>, errors: string[]): string[] {
   } else if (Array.isArray(value)) {
     items = value;
   } else {
-    errors.push("alert_zones: must be a list of UGC codes such as TXZ133");
+    errors.push("alert_zones: must be a list of UGC codes such as TXZ119");
     return [];
   }
   const out: string[] = [];
   for (const [i, item] of items.entries()) {
     if (typeof item !== "string" || !UGC_RE.test(item.trim().toUpperCase())) {
-      errors.push(`alert_zones[${i}]: "${String(item)}" is not a UGC code such as TXZ133 or TXC139`);
+      errors.push(`alert_zones[${i}]: "${String(item)}" is not a UGC code such as TXZ119 or TXC113`);
       continue;
     }
     out.push(item.trim().toUpperCase());

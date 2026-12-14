@@ -14,7 +14,7 @@ const FIXTURE = JSON.parse(
   readFileSync(new URL("./fixtures/forecast-ecmwf-24h-5d.json", import.meta.url), "utf8"),
 );
 
-const POINT = { type: "custom:weatherwise-card", latitude: 32.391, longitude: -96.7 };
+const POINT = { type: "custom:weatherwise-card", latitude: 32.7767, longitude: -96.797 };
 
 describe("forecastUrl", () => {
   it("builds the verified request shape with unixtime and explicit units", () => {
@@ -50,7 +50,7 @@ describe("parseForecast", () => {
     expect(f.timezone).toBe("America/Chicago");
     expect(f.utcOffsetSeconds).toBe(-18000);
     expect(f.units).toEqual({ temperature: "°F", windSpeed: "mph", precipitation: "mm" });
-    expect(f.gridLatitude).toBe(32.5);
+    expect(f.gridLatitude).toBe(32.75);
     expect(f.hourly[0]?.time).toBe(1790787600);
     expect(f.hourly[0]?.isDay).toBe(true);
     expect(typeof f.hourly[0]?.temperature).toBe("number");

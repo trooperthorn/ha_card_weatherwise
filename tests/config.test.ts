@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { needsForecast, parseConfig } from "../src/config";
 import { DEFAULT_HOSTS } from "../src/types";
 
-const POINT = { type: "custom:weatherwise-card", latitude: 32.391, longitude: -96.7 };
+const POINT = { type: "custom:weatherwise-card", latitude: 32.7767, longitude: -96.797 };
 
 describe("parseConfig", () => {
   it("applies the metro defaults", () => {
@@ -37,14 +37,14 @@ describe("parseConfig", () => {
   });
 
   it("accepts zone codes as a list or as one string and upper-cases them", () => {
-    expect(parseConfig({ ...POINT, alert_zones: ["TXZ133", "txc139"] }).config?.alert_zones).toEqual([
-      "TXZ133",
-      "TXC139",
-    ]);
-    expect(parseConfig({ ...POINT, alert_zones: "TXZ133, txc139 TXZ119" }).config?.alert_zones).toEqual([
-      "TXZ133",
-      "TXC139",
+    expect(parseConfig({ ...POINT, alert_zones: ["TXZ119", "txc113"] }).config?.alert_zones).toEqual([
       "TXZ119",
+      "TXC113",
+    ]);
+    expect(parseConfig({ ...POINT, alert_zones: "TXZ119, txc113 TXZ118" }).config?.alert_zones).toEqual([
+      "TXZ119",
+      "TXC113",
+      "TXZ118",
     ]);
     expect(parseConfig({ ...POINT, alert_zones: "" }).config?.alert_zones).toEqual([]);
   });
@@ -52,7 +52,7 @@ describe("parseConfig", () => {
   it("rejects malformed zone codes, layouts, and country tokens", () => {
     const { errors } = parseConfig({
       ...POINT,
-      alert_zones: ["TX133", 7],
+      alert_zones: ["TX119", 7],
       layout: "table",
       alert_country: "usa",
       alerts_refresh_minutes: 1,
@@ -63,8 +63,8 @@ describe("parseConfig", () => {
       "layout: must be one of strips, report",
       "alerts_refresh_minutes: must be at least 2",
       "alerts_max: must be at most 10",
-      'alert_zones[0]: "TX133" is not a UGC code such as TXZ133 or TXC139',
-      'alert_zones[1]: "7" is not a UGC code such as TXZ133 or TXC139',
+      'alert_zones[0]: "TX119" is not a UGC code such as TXZ119 or TXC113',
+      'alert_zones[1]: "7" is not a UGC code such as TXZ119 or TXC113',
     ]);
   });
 
@@ -105,7 +105,7 @@ describe("parseConfig", () => {
 
   it("centers the map on the forecast point with no extra parameters by default", () => {
     const c = parseConfig(POINT).config!;
-    expect(c).toMatchObject({ map_latitude: 32.391, map_longitude: -96.7, map_params: {} });
+    expect(c).toMatchObject({ map_latitude: 32.7767, map_longitude: -96.797, map_params: {} });
   });
 
   it("applies a product option only in its own mode", () => {
@@ -125,10 +125,10 @@ describe("parseConfig", () => {
     const kept = parseConfig({ ...POINT, map_url }).config!;
     expect(kept.map_mode).toBe("MODEL");
     expect(kept.map_params).toEqual({ mid: "HRRR", mr: "CONUS", mp: "REFC_0_atmosphere_instant" });
-    expect([kept.zoom, kept.map_latitude, kept.map_longitude]).toEqual([9, 32.391, -96.7]);
+    expect([kept.zoom, kept.map_latitude, kept.map_longitude]).toEqual([9, 32.7767, -96.797]);
     const framed = parseConfig({ ...POINT, map_url, map_url_camera: true }).config!;
     expect([framed.zoom, framed.map_latitude, framed.map_longitude]).toEqual([6.1, 29.882, -97.866]);
-    expect([framed.latitude, framed.longitude]).toEqual([32.391, -96.7]);
+    expect([framed.latitude, framed.longitude]).toEqual([32.7767, -96.797]);
   });
 
   it("lets explicit options override the pasted URL", () => {
