@@ -1047,9 +1047,9 @@ function qt(e, t) {
 	let r;
 	if (typeof n == "string") r = n.split(/[\s,]+/).filter((e) => e !== "");
 	else if (Array.isArray(n)) r = n;
-	else return t.push("alert_zones: must be a list of UGC codes such as TXZ133"), [];
+	else return t.push("alert_zones: must be a list of UGC codes such as TXZ119"), [];
 	let i = [];
-	for (let [e, n] of r.entries()) typeof n != "string" || !He.test(n.trim().toUpperCase()) ? t.push(`alert_zones[${e}]: "${String(n)}" is not a UGC code such as TXZ133 or TXC139`) : i.push(n.trim().toUpperCase());
+	for (let [e, n] of r.entries()) typeof n != "string" || !He.test(n.trim().toUpperCase()) ? t.push(`alert_zones[${e}]: "${String(n)}" is not a UGC code such as TXZ119 or TXC113`) : i.push(n.trim().toUpperCase());
 	return i;
 }
 function Jt(e) {
@@ -1703,7 +1703,7 @@ var K = (e) => ({
 	layout: "Strips show one tile per hour and day. Report shows tables with feels-like, rain amount, wind, humidity, sunrise and sunset.",
 	show_alerts: "Warnings, watches, advisories, and statements from the WeatherWise warnings feed that cover this point, matched by polygon or by the zone codes below.",
 	alerts_include_outlooks: "Off by default: Hazardous Weather Outlooks, Hydrologic Outlooks, and Short Term Forecasts are routine products, not hazards.",
-	alert_zones: "NWS UGC codes for this point, comma separated, such as TXZ133 or TXC139. A listed code matches without a polygon lookup; leave empty to rely on the polygon test alone.",
+	alert_zones: "NWS UGC codes for this point, comma separated, such as TXZ119 or TXC113. A listed code matches without a polygon lookup; leave empty to rely on the polygon test alone.",
 	alert_country: "The country token in the feed path. Only USA is verified.",
 	view: "Metro centers tightly on the point; State pulls back to the whole state. Set zoom to override.",
 	map_interactive: "Off by default for display boards: a stray touch or wheel event would otherwise pan or zoom the map away until the next reload.",
@@ -1852,8 +1852,8 @@ var $ = class extends N {
 	}
 	static getStubConfig() {
 		return {
-			latitude: 40.7128,
-			longitude: -74.006,
+			latitude: 32.7767,
+			longitude: -96.797,
 			view: "metro"
 		};
 	}

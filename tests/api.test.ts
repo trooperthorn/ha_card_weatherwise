@@ -15,8 +15,8 @@ const GEOMETRY = readFileSync(
 
 const config = parseConfig({
   type: "custom:weatherwise-card",
-  latitude: 40.7128,
-  longitude: -74.006,
+  latitude: 32.7767,
+  longitude: -96.797,
   hosts: ["https://a.example", "https://b.example"],
 }).config!;
 

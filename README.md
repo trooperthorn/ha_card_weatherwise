@@ -12,16 +12,16 @@ state.
 type: custom:weatherwise-card
 title: Metro radar
 view: metro
-latitude: 40.7128
-longitude: -74.006
+latitude: 32.7767
+longitude: -96.797
 ```
 
 ```yaml
 type: custom:weatherwise-card
 title: State radar
 view: state
-latitude: 40.7128
-longitude: -74.006
+latitude: 32.7767
+longitude: -96.797
 show_conditions: false
 show_hourly: false
 show_daily: true
@@ -62,8 +62,8 @@ address, and paste it into `map_url`:
 
 ```yaml
 type: custom:weatherwise-card
-latitude: 40.7128
-longitude: -74.006
+latitude: 32.7767
+longitude: -96.797
 view: state
 map_url: https://web.weatherwise.app/#map=6.49/30.898/-97.442&m=COMPOSITE
 ```
@@ -150,7 +150,7 @@ and the message lists every problem at once.
 | `alerts_refresh_minutes` | `5` | Alert poll interval, minimum 2 |
 | `alerts_max` | `3` | Alerts rendered, most severe first, 1 to 10 |
 | `alerts_include_outlooks` | `false` | Also show outlooks and short term forecasts |
-| `alert_zones` | none | NWS UGC codes (`TXZ133`, `TXC139`) as a list or comma separated string; a listed code matches without a polygon lookup |
+| `alert_zones` | none | NWS UGC codes (`TXZ119`, `TXC113`) as a list or comma separated string; a listed code matches without a polygon lookup |
 | `alert_country` | `USA` | Token in the warnings feed path; only USA is verified |
 
 `examples/` holds the two kiosk cards and a complete two-view dashboard.

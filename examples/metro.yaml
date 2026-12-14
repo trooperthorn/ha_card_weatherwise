@@ -2,8 +2,8 @@
 type: custom:weatherwise-card
 title: Metro radar
 view: metro
-latitude: 40.7128
-longitude: -74.006
+latitude: 32.7767
+longitude: -96.797
 map_height: 560
 map_reload_minutes: 60
 hourly_count: 12
