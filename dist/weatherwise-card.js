@@ -1852,8 +1852,8 @@ var $ = class extends N {
 	}
 	static getStubConfig() {
 		return {
-			latitude: 32.391,
-			longitude: -96.7,
+			latitude: 40.7128,
+			longitude: -74.006,
 			view: "metro"
 		};
 	}

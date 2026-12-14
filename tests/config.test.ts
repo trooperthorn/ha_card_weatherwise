@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { needsForecast, parseConfig } from "../src/config";
 import { DEFAULT_HOSTS } from "../src/types";
 
-const POINT = { type: "custom:weatherwise-card", latitude: 32.391, longitude: -96.7 };
+const POINT = { type: "custom:weatherwise-card", latitude: 40.7128, longitude: -74.006 };
 
 describe("parseConfig", () => {
   it("applies the metro defaults", () => {
@@ -105,7 +105,7 @@ describe("parseConfig", () => {
 
   it("centers the map on the forecast point with no extra parameters by default", () => {
     const c = parseConfig(POINT).config!;
-    expect(c).toMatchObject({ map_latitude: 32.391, map_longitude: -96.7, map_params: {} });
+    expect(c).toMatchObject({ map_latitude: 40.7128, map_longitude: -74.006, map_params: {} });
   });
 
   it("applies a product option only in its own mode", () => {
@@ -125,10 +125,10 @@ describe("parseConfig", () => {
     const kept = parseConfig({ ...POINT, map_url }).config!;
     expect(kept.map_mode).toBe("MODEL");
     expect(kept.map_params).toEqual({ mid: "HRRR", mr: "CONUS", mp: "REFC_0_atmosphere_instant" });
-    expect([kept.zoom, kept.map_latitude, kept.map_longitude]).toEqual([9, 32.391, -96.7]);
+    expect([kept.zoom, kept.map_latitude, kept.map_longitude]).toEqual([9, 40.7128, -74.006]);
     const framed = parseConfig({ ...POINT, map_url, map_url_camera: true }).config!;
     expect([framed.zoom, framed.map_latitude, framed.map_longitude]).toEqual([6.1, 29.882, -97.866]);
-    expect([framed.latitude, framed.longitude]).toEqual([32.391, -96.7]);
+    expect([framed.latitude, framed.longitude]).toEqual([40.7128, -74.006]);
   });
 
   it("lets explicit options override the pasted URL", () => {

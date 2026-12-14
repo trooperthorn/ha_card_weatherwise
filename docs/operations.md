@@ -16,7 +16,7 @@ the screen.
 
 Adjust `zoom` when the presets do not frame your area: one zoom level
 halves or doubles the width of the visible region. The values were chosen
-for the Dallas area point in the examples; a coastal or mountain metro may
+for a Dallas area point; a coastal or mountain metro may
 want 8 or 10.
 
 ## Options and their consequences

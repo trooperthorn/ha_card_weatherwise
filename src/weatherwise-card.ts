@@ -346,7 +346,7 @@ class WeatherWiseCard extends LitElement {
   }
 
   static getStubConfig(): Record<string, unknown> {
-    return { latitude: 32.391, longitude: -96.7, view: "metro" };
+    return { latitude: 40.7128, longitude: -74.006, view: "metro" };
   }
 
   override connectedCallback(): void {

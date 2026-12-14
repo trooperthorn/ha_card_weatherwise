@@ -12,16 +12,16 @@ state.
 type: custom:weatherwise-card
 title: Metro radar
 view: metro
-latitude: 32.391
-longitude: -96.7
+latitude: 40.7128
+longitude: -74.006
 ```
 
 ```yaml
 type: custom:weatherwise-card
 title: State radar
 view: state
-latitude: 32.391
-longitude: -96.7
+latitude: 40.7128
+longitude: -74.006
 show_conditions: false
 show_hourly: false
 show_daily: true
@@ -62,8 +62,8 @@ address, and paste it into `map_url`:
 
 ```yaml
 type: custom:weatherwise-card
-latitude: 32.391
-longitude: -96.7
+latitude: 40.7128
+longitude: -74.006
 view: state
 map_url: https://web.weatherwise.app/#map=6.49/30.898/-97.442&m=COMPOSITE
 ```

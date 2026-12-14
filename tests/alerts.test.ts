@@ -23,8 +23,8 @@ const GEOMETRY = JSON.parse(
   readFileSync(new URL("./fixtures/warnings-geometry-flood-watch.json", import.meta.url), "utf8"),
 );
 
-/** The kiosk point; inside the recorded Flood Watch polygon on 2026-09-30. */
-const POINT = { latitude: 32.391, longitude: -96.7 };
+/** A point in downtown Dallas; inside the recorded Flood Watch polygon on 2026-09-30. */
+const POINT = { latitude: 32.7767, longitude: -96.797 };
 /** Before every fixture expiry. */
 const NOW = Date.UTC(2026, 8, 30, 20, 0, 0);
 
@@ -149,8 +149,8 @@ describe("geometry", () => {
   });
 
   it("checks bounding boxes as west, south, east, north", () => {
-    expect(bboxContains([-97, 32, -96, 33], -96.7, 32.391)).toBe(true);
-    expect(bboxContains([-97, 32, -96, 33], -95, 32.391)).toBe(false);
+    expect(bboxContains([-97, 32, -96, 33], -96.5, 32.5)).toBe(true);
+    expect(bboxContains([-97, 32, -96, 33], -95, 32.5)).toBe(false);
   });
 });
 
@@ -235,7 +235,7 @@ describe("matchAlerts", () => {
     const { matched } = await matchAlerts(alerts, {
       ...base,
       latitude: 33.9,
-      longitude: -96.7,
+      longitude: -96.797,
       fetchGeometry: async () => geometry,
     });
     expect(matched).toEqual([]);

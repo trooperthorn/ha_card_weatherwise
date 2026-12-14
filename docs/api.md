@@ -63,7 +63,7 @@ Request the card sends (line-wrapped):
 ```text
 GET /api/om/v1/forecast
   ?models=ecmwf_ifs025
-  &latitude=32.391&longitude=-96.7
+  &latitude=40.7128&longitude=-74.006
   &hourly=temperature_2m,apparent_temperature,relative_humidity_2m,
           precipitation_probability,precipitation,wind_speed_10m,
           wind_direction_10m,weather_code,is_day
@@ -85,7 +85,7 @@ GET /api/om/v1/forecast
 | `temperature_unit=celsius` | label `°C` |
 | `precipitation_unit=inch` | label `inch` |
 | `/api/om/v1/gfs&models=gfs_seamless` | 200 with hourly data |
-| Returned `latitude`, `longitude` | the model grid point (32.5, -96.75 for ECMWF), not the request |
+| Returned `latitude`, `longitude` | the model grid point (40.75, -74.0 for ECMWF), not the request |
 | `utc_offset_seconds`, `timezone` | -18000, `America/Chicago` for this point |
 
 Recorded fixture: `tests/fixtures/forecast-ecmwf-24h-5d.json` (values are
