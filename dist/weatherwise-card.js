@@ -1,39 +1,41 @@
 // node_modules/@lit/reactive-element/css-tag.js
-var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, n = Symbol(), r = /* @__PURE__ */ new WeakMap(), i = class {
-	constructor(e, t, r) {
-		if (this._$cssResult$ = !0, r !== n) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+var o = globalThis, f = o.ShadowRoot && (o.ShadyCSS === void 0 || o.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, p = Symbol(), ie = /* @__PURE__ */ new WeakMap(), i = class {
+	constructor(e, t, n) {
+		if (this._$cssResult$ = !0, n !== p) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
 		this.cssText = e, this.t = t;
 	}
 	get styleSheet() {
-		let e = this.o, n = this.t;
-		if (t && e === void 0) {
-			let t = n !== void 0 && n.length === 1;
-			t && (e = r.get(n)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), t && r.set(n, e));
+		let e = this.o, t = this.t;
+		if (f && e === void 0) {
+			let n = t !== void 0 && t.length === 1;
+			n && (e = ie.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), n && ie.set(t, e));
 		}
 		return e;
 	}
 	toString() {
 		return this.cssText;
 	}
-}, a = (e) => new i(typeof e == "string" ? e : e + "", void 0, n), o = (e, ...t) => new i(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
+}, a = (e) => new i(typeof e == "string" ? e : e + "", void 0, p), e = (e, ...t) => new i(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
 	if (!0 === e._$cssResult$) return e.cssText;
 	if (typeof e == "number") return e;
 	throw Error("Value passed to 'css' function must be a 'css' function result: " + e + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-})(n) + e[r + 1], e[0]), e, n), s = (n, r) => {
-	if (t) n.adoptedStyleSheets = r.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
-	else for (let t of r) {
-		let r = document.createElement("style"), i = e.litNonce;
-		i !== void 0 && r.setAttribute("nonce", i), r.textContent = t.cssText, n.appendChild(r);
+})(n) + e[r + 1], e[0]), e, p), s = (e, t) => {
+	if (f) e.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
+	else for (let n of t) {
+		let t = document.createElement("style"), r = o.litNonce;
+		r !== void 0 && t.setAttribute("nonce", r), t.textContent = n.cssText, e.appendChild(t);
 	}
-}, c = t ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
+}, c = f ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
 	return a(t);
-})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: ee, getOwnPropertySymbols: te, getPrototypeOf: ne } = Object, f = globalThis, re = f.trustedTypes, ie = re ? re.emptyScript : "", ae = f.reactiveElementPolyfillSupport, p = (e, t) => e, m = {
+})(e) : e, 
+// node_modules/@lit/reactive-element/reactive-element.js
+{ is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: ee, getOwnPropertySymbols: te, getPrototypeOf: ne } = Object, t = globalThis, n = t.trustedTypes, re = n ? n.emptyScript : "", r = t.reactiveElementPolyfillSupport, m = (e, t) => e, h = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
-				e = e ? ie : null;
+				e = e ? re : null;
 				break;
 			case Object:
 			case Array: e = e == null ? e : JSON.stringify(e);
@@ -58,23 +60,23 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 		}
 		return n;
 	}
-}, oe = (e, t) => !l(e, t), se = {
+}, ae = (e, t) => !l(e, t), oe = {
 	attribute: !0,
 	type: String,
-	converter: m,
+	converter: h,
 	reflect: !1,
 	useDefault: !1,
-	hasChanged: oe
+	hasChanged: ae
 };
-Symbol.metadata ??= Symbol("metadata"), f.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var h = class extends HTMLElement {
+Symbol.metadata ??= Symbol("metadata"), t.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+var g = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
 	}
 	static get observedAttributes() {
 		return this.finalize(), this._$Eh && [...this._$Eh.keys()];
 	}
-	static createProperty(e, t = se) {
+	static createProperty(e, t = oe) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
 			r !== void 0 && u(this.prototype, e, r);
@@ -100,16 +102,16 @@ var h = class extends HTMLElement {
 		};
 	}
 	static getPropertyOptions(e) {
-		return this.elementProperties.get(e) ?? se;
+		return this.elementProperties.get(e) ?? oe;
 	}
 	static _$Ei() {
-		if (this.hasOwnProperty(p("elementProperties"))) return;
+		if (this.hasOwnProperty(m("elementProperties"))) return;
 		let e = ne(this);
 		e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
 	}
 	static finalize() {
-		if (this.hasOwnProperty(p("finalized"))) return;
-		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(p("properties"))) {
+		if (this.hasOwnProperty(m("finalized"))) return;
+		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(m("properties"))) {
 			let e = this.properties, t = [...ee(e), ...te(e)];
 			for (let n of t) this.createProperty(n, e[n]);
 		}
@@ -171,14 +173,14 @@ var h = class extends HTMLElement {
 	_$ET(e, t) {
 		let n = this.constructor.elementProperties.get(e), r = this.constructor._$Eu(e, n);
 		if (r !== void 0 && !0 === n.reflect) {
-			let i = (n.converter?.toAttribute === void 0 ? m : n.converter).toAttribute(t, n.type);
+			let i = (n.converter?.toAttribute === void 0 ? h : n.converter).toAttribute(t, n.type);
 			this._$Em = e, i == null ? this.removeAttribute(r) : this.setAttribute(r, i), this._$Em = null;
 		}
 	}
 	_$AK(e, t) {
 		let n = this.constructor, r = n._$Eh.get(e);
 		if (r !== void 0 && this._$Em !== r) {
-			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? m : e.converter;
+			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? h : e.converter;
 			this._$Em = r;
 			let a = i.fromAttribute(t, e.type);
 			this[r] = a ?? this._$Ej?.get(r) ?? a, this._$Em = null;
@@ -187,7 +189,7 @@ var h = class extends HTMLElement {
 	requestUpdate(e, t, n, r = !1, i) {
 		if (e !== void 0) {
 			let a = this.constructor;
-			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? oe)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
+			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? ae)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
 			this.C(e, t, n);
 		}
 		!1 === this.isUpdatePending && (this._$ES = this._$EP());
@@ -251,89 +253,89 @@ var h = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-h.elementStyles = [], h.shadowRootOptions = { mode: "open" }, h[p("elementProperties")] = /* @__PURE__ */ new Map(), h[p("finalized")] = /* @__PURE__ */ new Map(), ae?.({ ReactiveElement: h }), (f.reactiveElementVersions ??= []).push("2.1.2");
+g.elementStyles = [], g.shadowRootOptions = { mode: "open" }, g[m("elementProperties")] = /* @__PURE__ */ new Map(), g[m("finalized")] = /* @__PURE__ */ new Map(), r?.({ ReactiveElement: g }), (t.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var ce = globalThis, le = (e) => e, g = ce.trustedTypes, ue = g ? g.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, de = "$lit$", _ = `lit$${Math.random().toFixed(9).slice(2)}$`, et = "?" + _, tt = `<${et}>`, v = document, y = () => v.createComment(""), b = (e) => e === null || typeof e != "object" && typeof e != "function", nt = Array.isArray, rt = (e) => nt(e) || typeof e?.[Symbol.iterator] == "function", x = "[ 	\n\f\r]", S = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, it = /-->/g, at = />/g, C = RegExp(`>|${x}(?:([^\\s"'>=/]+)(${x}*=${x}*(?:[^ 	
-\r"'\`<>=]|("|')|))|$)`, "g"), ot = /'/g, st = /"/g, ct = /^(?:script|style|textarea|title)$/i, lt = (e) => (t, ...n) => ({
+var se = globalThis, ce = (e) => e, _ = se.trustedTypes, le = _ ? _.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, v = "$lit$", y = `lit$${Math.random().toFixed(9).slice(2)}$`, ue = "?" + y, de = `<${ue}>`, b = document, x = () => b.createComment(""), S = (e) => e === null || typeof e != "object" && typeof e != "function", et = Array.isArray, tt = (e) => et(e) || typeof e?.[Symbol.iterator] == "function", nt = "[ 	\n\f\r]", C = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, rt = /-->/g, it = />/g, w = RegExp(`>|${nt}(?:([^\\s"'>=/]+)(${nt}*=${nt}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), at = /'/g, ot = /"/g, st = /^(?:script|style|textarea|title)$/i, ct = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), w = lt(1), T = lt(2), E = Symbol.for("lit-noChange"), D = Symbol.for("lit-nothing"), ut = /* @__PURE__ */ new WeakMap(), O = v.createTreeWalker(v, 129);
-function dt(e, t) {
-	if (!nt(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return ue === void 0 ? t : ue.createHTML(t);
+}), T = ct(1), E = ct(2), D = Symbol.for("lit-noChange"), O = Symbol.for("lit-nothing"), lt = /* @__PURE__ */ new WeakMap(), k = b.createTreeWalker(b, 129);
+function ut(e, t) {
+	if (!et(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return le === void 0 ? t : le.createHTML(t);
 }
-var en = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = S;
+var dt = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = C;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, (c = o.exec(n)) !== null);) u = o.lastIndex, o === S ? c[1] === "!--" ? o = it : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = C) : (ct.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = C) : o = at : o === C ? c[0] === ">" ? (o = i ?? S, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? C : c[3] === "\"" ? st : ot) : o === st || o === ot ? o = C : o === it || o === at ? o = S : (o = C, i = void 0);
-		let d = o === C && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === S ? n + tt : l >= 0 ? (r.push(s), n.slice(0, l) + de + n.slice(l) + _ + d) : n + _ + (l === -2 ? t : d);
+		for (; u < n.length && (o.lastIndex = u, (c = o.exec(n)) !== null);) u = o.lastIndex, o === C ? c[1] === "!--" ? o = rt : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = w) : (st.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = w) : o = it : o === w ? c[0] === ">" ? (o = i ?? C, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? w : c[3] === "\"" ? ot : at) : o === ot || o === at ? o = w : o === rt || o === it ? o = C : (o = w, i = void 0);
+		let d = o === w && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === C ? n + de : l >= 0 ? (r.push(s), n.slice(0, l) + v + n.slice(l) + y + d) : n + y + (l === -2 ? t : d);
 	}
-	return [dt(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, tn = class e {
+	return [ut(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, A = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = en(t, n);
-		if (this.el = e.createElement(l, r), O.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = dt(t, n);
+		if (this.el = e.createElement(l, r), k.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = O.nextNode()) !== null && c.length < s;) {
+		for (; (i = k.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(de)) {
-					let t = u[o++], n = i.getAttribute(e).split(_), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(v)) {
+					let t = u[o++], n = i.getAttribute(e).split(y), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? rn : r[1] === "?" ? an : r[1] === "@" ? on : j
+						ctor: r[1] === "." ? tn : r[1] === "?" ? nn : r[1] === "@" ? rn : N
 					}), i.removeAttribute(e);
-				} else e.startsWith(_) && (c.push({
+				} else e.startsWith(y) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (ct.test(i.tagName)) {
-					let e = i.textContent.split(_), t = e.length - 1;
+				if (st.test(i.tagName)) {
+					let e = i.textContent.split(y), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = g ? g.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], y()), O.nextNode(), c.push({
+						i.textContent = _ ? _.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], x()), k.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], y());
+						i.append(e[t], x());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === et) c.push({
+				if (i.data === ue) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(_, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(y, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += _.length - 1;
+					}), e += y.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = v.createElement("template");
+		let n = b.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function k(e, t, n = e, r) {
-	if (t === E) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = b(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e))._$AT(e, n, r), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = k(e, i._$AS(e, t.values), i, r)), t;
+function j(e, t, n = e, r) {
+	if (t === D) return t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = S(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e))._$AT(e, n, r), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = j(e, i._$AS(e, t.values), i, r)), t;
 }
-var nn = class {
+var en = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -344,28 +346,28 @@ var nn = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? v).importNode(t, !0);
-		O.currentNode = r;
-		let i = O.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? b).importNode(t, !0);
+		k.currentNode = r;
+		let i = k.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new A(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new sn(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new M(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new an(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = O.nextNode(), a++);
+			a !== s?.index && (i = k.nextNode(), a++);
 		}
-		return O.currentNode = v, r;
+		return k.currentNode = b, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, A = class e {
+}, M = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = D, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = O, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -378,7 +380,7 @@ var nn = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = k(this, e, t), b(e) ? e === D || e == null || e === "" ? (this._$AH !== D && this._$AR(), this._$AH = D) : e !== this._$AH && e !== E && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? rt(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = j(this, e, t), S(e) ? e === O || e == null || e === "" ? (this._$AH !== O && this._$AR(), this._$AH = O) : e !== this._$AH && e !== D && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? tt(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -387,36 +389,36 @@ var nn = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== D && b(this._$AH) ? this._$AA.nextSibling.data = e : this.T(v.createTextNode(e)), this._$AH = e;
+		this._$AH !== O && S(this._$AH) ? this._$AA.nextSibling.data = e : this.T(b.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = tn.createElement(dt(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = A.createElement(ut(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new nn(r, this), n = e.u(this.options);
+			let e = new en(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = ut.get(e.strings);
-		return t === void 0 && ut.set(e.strings, t = new tn(e)), t;
+		let t = lt.get(e.strings);
+		return t === void 0 && lt.set(e.strings, t = new A(e)), t;
 	}
 	k(t) {
-		nt(this._$AH) || (this._$AH = [], this._$AR());
+		et(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(y()), this.O(y()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(x()), this.O(x()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = le(e).nextSibling;
-			le(e).remove(), e = t;
+			let t = ce(e).nextSibling;
+			ce(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, j = class {
+}, N = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -424,47 +426,47 @@ var nn = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = D, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = D;
+		this.type = 1, this._$AH = O, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = O;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = k(this, e, t, 0), (a = !b(e) || e !== this._$AH && e !== E) && (this._$AH = e);
+		if (i === void 0) e = j(this, e, t, 0), (a = !S(e) || e !== this._$AH && e !== D) && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) (s = k(this, r[n + o], t, o)) === E && (s = this._$AH[o]), a ||= !b(s) || s !== this._$AH[o], s === D ? e = D : e !== D && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) (s = j(this, r[n + o], t, o)) === D && (s = this._$AH[o]), a ||= !S(s) || s !== this._$AH[o], s === O ? e = O : e !== O && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === D ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === O ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, rn = class extends j {
+}, tn = class extends N {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === D ? void 0 : e;
+		this.element[this.name] = e === O ? void 0 : e;
 	}
-}, an = class extends j {
+}, nn = class extends N {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== D);
+		this.element.toggleAttribute(this.name, !!e && e !== O);
 	}
-}, on = class extends j {
+}, rn = class extends N {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = k(this, e, t, 0) ?? D) === E) return;
-		let n = this._$AH, r = e === D && n !== D || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== D && (n === D || r);
+		if ((e = j(this, e, t, 0) ?? O) === D) return;
+		let n = this._$AH, r = e === O && n !== O || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== O && (n === O || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, sn = class {
+}, an = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -472,33 +474,35 @@ var nn = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		k(this, e);
+		j(this, e);
 	}
-}, cn = {
-	M: de,
-	P: _,
-	A: et,
+}, on = {
+	M: v,
+	P: y,
+	A: ue,
 	C: 1,
-	L: en,
-	R: nn,
-	D: rt,
-	V: k,
-	I: A,
-	H: j,
-	N: an,
-	U: on,
-	B: rn,
-	F: sn
+	L: dt,
+	R: en,
+	D: tt,
+	V: j,
+	I: M,
+	H: N,
+	N: nn,
+	U: rn,
+	B: tn,
+	F: an
 };
-(0, ce.litHtmlPolyfillSupport)?.(tn, A), (ce.litHtmlVersions ??= []).push("3.3.3");
-var ln = (e, t, n) => {
+(0, se.litHtmlPolyfillSupport)?.(A, M), (se.litHtmlVersions ??= []).push("3.3.3");
+var sn = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new A(t.insertBefore(y(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new M(t.insertBefore(x(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, un = globalThis, M = class extends h {
+}, 
+// node_modules/lit-element/lit-element.js
+cn = globalThis, P = class extends g {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -508,7 +512,7 @@ var ln = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ln(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = sn(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -517,18 +521,18 @@ var ln = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return E;
+		return D;
 	}
 };
-M._$litElement$ = !0, M.finalized = !0, un.litElementHydrateSupport?.({ LitElement: M }), (0, un.litElementPolyfillSupport)?.({ LitElement: M }), (un.litElementVersions ??= []).push("4.2.2");
+P._$litElement$ = !0, P.finalized = !0, cn.litElementHydrateSupport?.({ LitElement: P }), (0, cn.litElementPolyfillSupport)?.({ LitElement: P }), (cn.litElementVersions ??= []).push("4.2.2");
 // node_modules/@lit/reactive-element/decorators/property.js
-var dn = {
+var ln = {
 	attribute: !0,
 	type: String,
-	converter: m,
+	converter: h,
 	reflect: !1,
-	hasChanged: oe
-}, er = (e = dn, t, n) => {
+	hasChanged: ae
+}, un = (e = ln, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -551,25 +555,21 @@ var dn = {
 	}
 	throw Error("Unsupported decorator location: " + r);
 };
-function tr(e) {
-	return (t, n) => typeof n == "object" ? er(e, t, n) : ((e, t, n) => {
+function dn(e) {
+	return (t, n) => typeof n == "object" ? un(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
 // node_modules/@lit/reactive-element/decorators/state.js
-function N(e) {
-	return tr({
+function F(e) {
+	return dn({
 		...e,
 		state: !0,
 		attribute: !1
 	});
 }
-// node_modules/lit-html/directive.js
-var nr = (e) => (...t) => ({
-	_$litDirective$: e,
-	values: t
-}), rr = class {
+var er = class {
 	constructor(e) {}
 	get _$AU() {
 		return this._$AM._$AU;
@@ -583,84 +583,83 @@ var nr = (e) => (...t) => ({
 	update(e, t) {
 		return this.render(...t);
 	}
-}, { I: ir } = cn, ar = {}, or = (e, t = ar) => e._$AH = t, sr = nr(class extends rr {
+}, 
+// node_modules/lit-html/directive-helpers.js
+{ I: tr } = on, nr = {}, rr = (e, t = nr) => e._$AH = t, 
+// node_modules/lit-html/directives/keyed.js
+ir = ((e) => (...t) => ({
+	_$litDirective$: e,
+	values: t
+}))(class extends er {
 	constructor() {
-		super(...arguments), this.key = D;
+		super(...arguments), this.key = O;
 	}
 	render(e, t) {
 		return this.key = e, t;
 	}
 	update(e, [t, n]) {
-		return t !== this.key && (or(e), this.key = t), n;
+		return t !== this.key && (rr(e), this.key = t), n;
 	}
-}), cr = /^[A-Z]{2}[CZ]\d{3}$/, lr = /^[A-Z]{2,3}$/;
-function ur(e, t) {
+}), 
+// src/alerts.ts
+ar = /^[A-Z]{2}[CZ]\d{3}$/, or = /^[A-Z]{2,3}$/;
+function sr(e, t) {
 	return new URL(`/warnings/archive/${t}-geometry.geojson`, e).toString();
 }
-function P(e) {
+function I(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-function F(e) {
+function L(e) {
 	return typeof e == "number" && Number.isFinite(e) ? e : null;
 }
-function I(e) {
+function R(e) {
 	return typeof e == "string" && e.trim() !== "" ? e.trim() : null;
 }
-function dr(e) {
-	return Array.isArray(e) && e.length >= 4 && e.every((e) => Array.isArray(e) && e.length >= 2 && F(e[0]) !== null && F(e[1]) !== null);
+function cr(e) {
+	return Array.isArray(e) && e.length >= 4 && e.every((e) => Array.isArray(e) && e.length >= 2 && L(e[0]) !== null && L(e[1]) !== null);
 }
-function ei(e) {
-	return !P(e) || !Array.isArray(e.coordinates) ? null : e.type === "Polygon" && e.coordinates.every(dr) ? {
+function lr(e) {
+	return !I(e) || !Array.isArray(e.coordinates) ? null : e.type === "Polygon" && e.coordinates.every(cr) ? {
 		type: "Polygon",
 		coordinates: e.coordinates
-	} : e.type === "MultiPolygon" && e.coordinates.every((e) => Array.isArray(e) && e.every(dr)) ? {
+	} : e.type === "MultiPolygon" && e.coordinates.every((e) => Array.isArray(e) && e.every(cr)) ? {
 		type: "MultiPolygon",
 		coordinates: e.coordinates
 	} : null;
 }
-function ti(e) {
-	return P(e) ? e.type === "Feature" ? ei(e.geometry) : ei(e) : null;
+function ur(e) {
+	return I(e) ? e.type === "Feature" ? lr(e.geometry) : lr(e) : null;
 }
-function ni(e) {
-	if (!Array.isArray(e) || e.length !== 4) return null;
-	let t = e.map(F);
-	return t.some((e) => e === null) ? null : t;
-}
-function ri(e) {
-	if (!P(e) || !P(e.properties)) return null;
-	let t = e.properties, n = I(t.id), r = I(t.title);
+function dr(e) {
+	if (!I(e) || !I(e.properties)) return null;
+	let t = e.properties, n = R(t.id), r = R(t.title);
 	if (n === null || r === null) return null;
-	let i = P(t.tags) ? t.tags : {};
+	let i = I(t.tags) ? t.tags : {};
 	return {
 		id: n,
 		title: r,
-		product: I(t.product) ?? "",
-		significance: I(t.significance) ?? "",
+		product: R(t.product) ?? "",
+		significance: R(t.significance) ?? "",
 		emergency: t.emergency === !0,
-		office: I(t.office),
-		issuedAt: F(t.issued_at_ms),
-		startsAt: F(t.starts_at_ms),
-		expiresAt: F(t.expires_at_ms),
+		office: R(t.office),
+		issuedAt: L(t.issued_at_ms),
+		startsAt: L(t.starts_at_ms),
+		expiresAt: L(t.expires_at_ms),
 		ugcs: Array.isArray(t.ugcs) ? t.ugcs.filter((e) => typeof e == "string") : [],
-		bbox: ni(t.bbox),
-		what: I(i.WHAT),
-		where: I(i.WHERE),
-		when: I(i.WHEN),
-		impacts: I(i.IMPACTS),
-		geometry: ei(e.geometry)
+		bbox: function(e) {
+			if (!Array.isArray(e) || e.length !== 4) return null;
+			let t = e.map(L);
+			return t.some((e) => e === null) ? null : t;
+		}(t.bbox),
+		what: R(i.WHAT),
+		where: R(i.WHERE),
+		when: R(i.WHEN),
+		impacts: R(i.IMPACTS),
+		geometry: lr(e.geometry)
 	};
 }
-var ii = class extends Error {};
-function ai(e) {
-	if (!P(e) || !Array.isArray(e.features)) throw new ii("response is not a FeatureCollection");
-	let t = [];
-	for (let n of e.features) {
-		let e = ri(n);
-		e && t.push(e);
-	}
-	return t;
-}
-function oi(e, t, n) {
+var ei = class extends Error {};
+function ti(e, t, n) {
 	let r = !1, i = n.length;
 	for (let a = 0, o = i - 1; a < i; o = a, a += 1) {
 		let [i, s] = n[a], [c, l] = n[o];
@@ -668,14 +667,14 @@ function oi(e, t, n) {
 	}
 	return r;
 }
-function si(e, t, n) {
+function ni(e, t, n) {
 	let [r, ...i] = n;
-	return !r || !oi(e, t, r) ? !1 : !i.some((n) => oi(e, t, n));
+	return !r || !ti(e, t, r) ? !1 : !i.some((n) => ti(e, t, n));
 }
-function ci(e, t, n) {
-	return n.type === "Polygon" ? si(e, t, n.coordinates) : n.coordinates.some((n) => si(e, t, n));
+function ri(e, t, n) {
+	return n.type === "Polygon" ? ni(e, t, n.coordinates) : n.coordinates.some((n) => ni(e, t, n));
 }
-var li = {
+var ii = {
 	W: 0,
 	A: 1,
 	Y: 2,
@@ -683,15 +682,15 @@ var li = {
 	F: 4,
 	O: 5
 };
-function ui(e) {
-	let t = li[e.significance] ?? 6;
+function ai(e) {
+	let t = ii[e.significance] ?? 6;
 	return e.emergency ? -1 : t;
 }
-function di(e, t) {
-	let n = ui(e) - ui(t);
+function oi(e, t) {
+	let n = ai(e) - ai(t);
 	return n === 0 ? (t.issuedAt ?? 0) - (e.issuedAt ?? 0) : n;
 }
-async function ea(e, t) {
+async function si(e, t) {
 	let { latitude: n, longitude: r, zones: i, nowMs: a, includeOutlooks: o, fetchGeometry: s } = t, c = new Set(i), l = [], u = [], d = e.filter((e) => function(e, t) {
 		return e.expiresAt === null || e.expiresAt > t;
 	}(e, a) && (o || e.significance !== "O" && e.significance !== "F") && (e.bbox === null || function(e, t, n) {
@@ -707,18 +706,18 @@ async function ea(e, t) {
 			continue;
 		}
 		let t = e.geometry;
-		t === null && (t = await s(e.id)), t === null ? u.push(e) : ci(r, n, t) && l.push({
+		t === null && (t = await s(e.id)), t === null ? u.push(e) : ri(r, n, t) && l.push({
 			...e,
 			matchedBy: "polygon"
 		});
 	}
-	return l.sort(di), {
+	return l.sort(oi), {
 		matched: l,
 		unresolved: u
 	};
 }
 // src/forecast.ts
-var ta = [
+var ci = [
 	"temperature_2m",
 	"apparent_temperature",
 	"relative_humidity_2m",
@@ -728,7 +727,7 @@ var ta = [
 	"wind_direction_10m",
 	"weather_code",
 	"is_day"
-], na = [
+], li = [
 	"temperature_2m_max",
 	"temperature_2m_min",
 	"weather_code",
@@ -736,101 +735,26 @@ var ta = [
 	"sunrise",
 	"sunset"
 ];
-function ra(e, t) {
-	let n = t.model === "gfs_seamless" ? "/api/om/v1/gfs" : "/api/om/v1/forecast", r = new URL(n, e), i = Math.min(48, Math.max(2, t.hourly_count + 2)), a = Math.max(1, t.show_daily ? t.daily_count : 1), o = {
-		models: t.model,
-		latitude: String(t.latitude),
-		longitude: String(t.longitude),
-		hourly: ta.join(","),
-		daily: na.join(","),
-		timezone: "auto",
-		timeformat: "unixtime",
-		forecast_hours: String(i),
-		forecast_days: String(a),
-		temperature_unit: t.temperature_unit,
-		wind_speed_unit: t.wind_speed_unit,
-		precipitation_unit: t.precipitation_unit
-	};
-	for (let [e, t] of Object.entries(o)) r.searchParams.set(e, t);
-	return r.toString();
-}
-function L(e) {
+function z(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-function R(e) {
+function B(e) {
 	return typeof e == "number" && Number.isFinite(e) ? e : null;
 }
-function ia(e, t, n, r) {
+function ui(e, t, n, r) {
 	let i = e[t];
 	return i === void 0 ? Array(n).fill(null) : Array.isArray(i) ? i.length === n ? i : (r.push(`${t} has ${i.length} values, expected ${n}`), Array(n).fill(null)) : (r.push(`${t} is not an array`), Array(n).fill(null));
 }
-var aa = { "mp/h": "mph" };
-function z(e, t, n) {
-	if (L(e) && typeof e[t] == "string") {
+var di = { "mp/h": "mph" };
+function ea(e, t, n) {
+	if (z(e) && typeof e[t] == "string") {
 		let n = e[t];
-		return aa[n] ?? n;
+		return di[n] ?? n;
 	}
 	return n;
 }
-var B = class extends Error {};
-function oa(e, t) {
-	if (!L(e)) throw new B("response is not an object");
-	let n = [], r = L(e.hourly) ? e.hourly : void 0, i = L(e.daily) ? e.daily : void 0;
-	if (!r || !Array.isArray(r.time)) throw new B("response has no hourly.time array");
-	let a = r.time, o = Object.fromEntries(ta.map((e) => [e, ia(r, e, a.length, n)])), s = [];
-	for (let [e, t] of a.entries()) {
-		let r = R(t);
-		if (r === null) {
-			n.push(`hourly.time[${e}] is not a number`);
-			continue;
-		}
-		let i = R(o.is_day[e]);
-		s.push({
-			time: r,
-			temperature: R(o.temperature_2m[e]),
-			apparentTemperature: R(o.apparent_temperature[e]),
-			humidity: R(o.relative_humidity_2m[e]),
-			precipitationProbability: R(o.precipitation_probability[e]),
-			precipitation: R(o.precipitation[e]),
-			windSpeed: R(o.wind_speed_10m[e]),
-			windBearing: R(o.wind_direction_10m[e]),
-			weatherCode: R(o.weather_code[e]),
-			isDay: i === null ? null : i === 1
-		});
-	}
-	let c = [];
-	if (i && Array.isArray(i.time)) {
-		let e = i.time, t = Object.fromEntries(na.map((t) => [t, ia(i, t, e.length, n)]));
-		for (let [r, i] of e.entries()) {
-			let e = R(i);
-			e === null ? n.push(`daily.time[${r}] is not a number`) : c.push({
-				time: e,
-				temperatureMax: R(t.temperature_2m_max[r]),
-				temperatureMin: R(t.temperature_2m_min[r]),
-				weatherCode: R(t.weather_code[r]),
-				precipitationProbabilityMax: R(t.precipitation_probability_max[r]),
-				sunrise: R(t.sunrise[r]),
-				sunset: R(t.sunset[r])
-			});
-		}
-	}
-	if (s.length === 0) throw new B(`no usable hourly data: ${n.join("; ")}`);
-	return {
-		hourly: s,
-		daily: c,
-		units: {
-			temperature: z(e.hourly_units, "temperature_2m", ""),
-			windSpeed: z(e.hourly_units, "wind_speed_10m", ""),
-			precipitation: z(e.hourly_units, "precipitation", "")
-		},
-		timezone: typeof e.timezone == "string" ? e.timezone : "UTC",
-		utcOffsetSeconds: R(e.utc_offset_seconds) ?? 0,
-		gridLatitude: R(e.latitude) ?? NaN,
-		gridLongitude: R(e.longitude) ?? NaN,
-		model: t
-	};
-}
-function sa(e, t, n) {
+var ta = class extends Error {};
+function na(e, t, n) {
 	let r = function(e, t) {
 		return e.findIndex((e) => e.time + 3600 > t);
 	}(e.hourly, t);
@@ -844,20 +768,15 @@ function sa(e, t, n) {
 		expired: !1
 	};
 }
-function ca(e) {
-	let t = null;
-	for (let n of e) n.precipitationProbability !== null && (t = t === null ? n.precipitationProbability : Math.max(t, n.precipitationProbability));
-	return t;
-}
-var la = 1e3, ua = class extends Error {
+var ra = 1e3, ia = class extends Error {
 	constructor(e, t) {
 		super(e), this.attempts = t;
 	}
-}, da = (e) => new Promise((t) => setTimeout(t, e));
-async function V(e, t, n = {}) {
-	let r = n.fetch ?? ((e, t) => globalThis.fetch(e, t)), i = n.sleep ?? da, a = n.timeoutMs ?? 3e4, o = [];
+}, aa = (e) => new Promise((t) => setTimeout(t, e));
+async function oa(e, t, n = {}) {
+	let r = n.fetch ?? ((e, t) => globalThis.fetch(e, t)), i = n.sleep ?? aa, a = n.timeoutMs ?? 3e4, o = [];
 	for (let [n, s] of e.entries()) {
-		n > 0 && await i(la * n);
+		n > 0 && await i(ra * n);
 		let e = t(s), c = new AbortController(), l = setTimeout(() => c.abort(), a);
 		try {
 			let t = await r(e, {
@@ -882,34 +801,117 @@ async function V(e, t, n = {}) {
 			clearTimeout(l);
 		}
 	}
-	throw new ua("unavailable from every host", o);
+	throw new ia("unavailable from every host", o);
 }
-async function eo(e, t = {}) {
-	return oa(await V(e.hosts, (t) => ra(t, e), t), e.model);
+async function sa(e, t = {}) {
+	return function(e, t) {
+		if (!z(e)) throw new ta("response is not an object");
+		let n = [], r = z(e.hourly) ? e.hourly : void 0, i = z(e.daily) ? e.daily : void 0;
+		if (!r || !Array.isArray(r.time)) throw new ta("response has no hourly.time array");
+		let a = r.time, o = Object.fromEntries(ci.map((e) => [e, ui(r, e, a.length, n)])), s = [];
+		for (let [e, t] of a.entries()) {
+			let r = B(t);
+			if (r === null) {
+				n.push(`hourly.time[${e}] is not a number`);
+				continue;
+			}
+			let i = B(o.is_day[e]);
+			s.push({
+				time: r,
+				temperature: B(o.temperature_2m[e]),
+				apparentTemperature: B(o.apparent_temperature[e]),
+				humidity: B(o.relative_humidity_2m[e]),
+				precipitationProbability: B(o.precipitation_probability[e]),
+				precipitation: B(o.precipitation[e]),
+				windSpeed: B(o.wind_speed_10m[e]),
+				windBearing: B(o.wind_direction_10m[e]),
+				weatherCode: B(o.weather_code[e]),
+				isDay: i === null ? null : i === 1
+			});
+		}
+		let c = [];
+		if (i && Array.isArray(i.time)) {
+			let e = i.time, t = Object.fromEntries(li.map((t) => [t, ui(i, t, e.length, n)]));
+			for (let [r, i] of e.entries()) {
+				let e = B(i);
+				e === null ? n.push(`daily.time[${r}] is not a number`) : c.push({
+					time: e,
+					temperatureMax: B(t.temperature_2m_max[r]),
+					temperatureMin: B(t.temperature_2m_min[r]),
+					weatherCode: B(t.weather_code[r]),
+					precipitationProbabilityMax: B(t.precipitation_probability_max[r]),
+					sunrise: B(t.sunrise[r]),
+					sunset: B(t.sunset[r])
+				});
+			}
+		}
+		if (s.length === 0) throw new ta(`no usable hourly data: ${n.join("; ")}`);
+		return {
+			hourly: s,
+			daily: c,
+			units: {
+				temperature: ea(e.hourly_units, "temperature_2m", ""),
+				windSpeed: ea(e.hourly_units, "wind_speed_10m", ""),
+				precipitation: ea(e.hourly_units, "precipitation", "")
+			},
+			timezone: typeof e.timezone == "string" ? e.timezone : "UTC",
+			utcOffsetSeconds: B(e.utc_offset_seconds) ?? 0,
+			gridLatitude: B(e.latitude) ?? NaN,
+			gridLongitude: B(e.longitude) ?? NaN,
+			model: t
+		};
+	}(await oa(e.hosts, (t) => function(e, t) {
+		let n = t.model === "gfs_seamless" ? "/api/om/v1/gfs" : "/api/om/v1/forecast", r = new URL(n, e), i = Math.min(48, Math.max(2, t.hourly_count + 2)), a = Math.max(1, t.show_daily ? t.daily_count : 1), o = {
+			models: t.model,
+			latitude: String(t.latitude),
+			longitude: String(t.longitude),
+			hourly: ci.join(","),
+			daily: li.join(","),
+			timezone: "auto",
+			timeformat: "unixtime",
+			forecast_hours: String(i),
+			forecast_days: String(a),
+			temperature_unit: t.temperature_unit,
+			wind_speed_unit: t.wind_speed_unit,
+			precipitation_unit: t.precipitation_unit
+		};
+		for (let [e, t] of Object.entries(o)) r.searchParams.set(e, t);
+		return r.toString();
+	}(t, e), t), e.model);
 }
-async function to(e, t = {}) {
-	return ai(await V(e.hosts, (t) => function(e, t) {
+async function ca(e, t = {}) {
+	return function(e) {
+		if (!I(e) || !Array.isArray(e.features)) throw new ei("response is not a FeatureCollection");
+		let t = [];
+		for (let n of e.features) {
+			let e = dr(n);
+			e && t.push(e);
+		}
+		return t;
+	}(await oa(e.hosts, (t) => function(e, t) {
 		return new URL(`/warnings/${t}.geojson`, e).toString();
 	}(t, e.alert_country), t));
 }
-async function no(e, t, n = {}) {
+async function la(e, t, n = {}) {
 	try {
-		return ti(await V(e, (e) => ur(e, t), n));
+		return ur(await oa(e, (e) => sr(e, t), n));
 	} catch {
 		return null;
 	}
 }
 // src/types.ts
-var ro = {
+var ua = {
 	metro: 9,
 	state: 5.79
-}, io = ["https://data2.weatherwise.app", "https://data1.weatherwise.app"], ao = "https://web.weatherwise.app", oo = [
+}, da = ["https://data2.weatherwise.app", "https://data1.weatherwise.app"], eo = "https://web.weatherwise.app", 
+// src/map-url.ts
+to = [
 	"RADAR",
 	"COMPOSITE",
 	"SATELLITE",
 	"MODEL",
 	"OUTLOOKS"
-], so = [
+], no = [
 	"rt",
 	"rp",
 	"sid",
@@ -926,53 +928,28 @@ var ro = {
 	"ost",
 	"watermark",
 	"ui_drawer"
-], co = new Set(so), lo = /^[A-Za-z0-9_./-]{1,80}$/;
-function uo(e) {
-	return co.has(e);
+], ro = new Set(no), io = /^[A-Za-z0-9_./-]{1,80}$/;
+function ao(e) {
+	return ro.has(e);
 }
-function es(e, t) {
+function oo(e, t) {
 	return Number(e.toFixed(t)).toString();
 }
-function ts(e) {
-	let t = [`map=${es(e.zoom, 2)}/${es(e.map_latitude, 4)}/${es(e.map_longitude, 4)}`, `m=${e.map_mode}`];
-	for (let n of so) {
+function so(e) {
+	let t = [`map=${oo(e.zoom, 2)}/${oo(e.map_latitude, 4)}/${oo(e.map_longitude, 4)}`, `m=${e.map_mode}`];
+	for (let n of no) {
 		let r = e.map_params[n];
 		r !== void 0 && t.push(`${n}=${r}`);
 	}
-	return e.map_ui || t.push("ui=0"), e.map_autoplay && t.push("autoplay=1"), `${ao}/#${t.join("&")}`;
-}
-function ns(e) {
-	let t;
-	try {
-		t = new URL(e.trim());
-	} catch {
-		return "is not a URL";
-	}
-	if (t.origin !== "https://web.weatherwise.app") return `must start with ${ao}`;
-	let n = new URLSearchParams(t.hash.replace(/^#/, "")), r = { params: {} }, i = n.get("m")?.toUpperCase();
-	if (i !== void 0) {
-		if (!oo.includes(i)) return `has an unknown mode "${i}"`;
-		r.mode = i;
-	}
-	let a = n.get("map");
-	if (a !== null) {
-		let [e, t, n] = a.split("/").map(Number);
-		e !== void 0 && t !== void 0 && n !== void 0 && Number.isFinite(e) && Number.isFinite(t) && Number.isFinite(n) && e >= 1 && e <= 18 && Math.abs(t) <= 90 && Math.abs(n) <= 180 && (r.camera = {
-			zoom: e,
-			latitude: t,
-			longitude: n
-		});
-	}
-	for (let [e, t] of n.entries()) e !== "mn" && uo(e) && lo.test(t) && (r.params[e] = t);
-	return r;
+	return e.map_ui || t.push("ui=0"), e.map_autoplay && t.push("autoplay=1"), `${eo}/#${t.join("&")}`;
 }
 // src/config.ts
-var rs = /* @__PURE__ */ new Set(/* @__PURE__ */ "type.title.latitude.longitude.view.zoom.map_mode.map_url.map_url_camera.map_params.composite_product.satellite.satellite_product.model_source.model_field.show_map.map_height.map_reload_minutes.map_interactive.map_ui.map_autoplay.show_conditions.show_hourly.hourly_count.show_daily.daily_count.model.temperature_unit.wind_speed_unit.precipitation_unit.refresh_minutes.hosts.layout.show_alerts.alerts_refresh_minutes.alerts_max.alerts_include_outlooks.alert_zones.alert_country.view_layout.layout_options.grid_options.visibility".split(".")), is = /* @__PURE__ */ new Set(["metro", "state"]), as = /* @__PURE__ */ new Set(["ecmwf_ifs025", "gfs_seamless"]), os = /* @__PURE__ */ new Set(["fahrenheit", "celsius"]), ss = /* @__PURE__ */ new Set([
+var co = /* @__PURE__ */ new Set(/* @__PURE__ */ "type.title.latitude.longitude.view.zoom.map_mode.map_url.map_url_camera.map_params.composite_product.satellite.satellite_product.model_source.model_field.show_map.map_height.map_reload_minutes.map_interactive.map_ui.map_autoplay.show_conditions.show_hourly.hourly_count.show_daily.daily_count.model.temperature_unit.wind_speed_unit.precipitation_unit.refresh_minutes.hosts.layout.show_alerts.alerts_refresh_minutes.alerts_max.alerts_include_outlooks.alert_zones.alert_country.view_layout.layout_options.grid_options.visibility".split(".")), lo = /* @__PURE__ */ new Set(["metro", "state"]), uo = /* @__PURE__ */ new Set(["ecmwf_ifs025", "gfs_seamless"]), es = /* @__PURE__ */ new Set(["fahrenheit", "celsius"]), ts = /* @__PURE__ */ new Set([
 	"mph",
 	"kmh",
 	"ms",
 	"kn"
-]), cs = /* @__PURE__ */ new Set(["mm", "inch"]), ls = /* @__PURE__ */ new Set(["strips", "report"]), us = new Set(oo), ds = [
+]), ns = /* @__PURE__ */ new Set(["mm", "inch"]), rs = /* @__PURE__ */ new Set(["strips", "report"]), is = new Set(to), as = [
 	{
 		option: "composite_product",
 		param: "cp",
@@ -999,167 +976,23 @@ var rs = /* @__PURE__ */ new Set(/* @__PURE__ */ "type.title.latitude.longitude.
 		mode: "MODEL"
 	}
 ];
-function ec(e) {
+function os(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-function H(e, t, n, r) {
+function V(e, t, n, r) {
 	let i = e[t];
 	return i === void 0 ? (r.required && n.push(`${t}: required`), r.fallback) : typeof i != "number" || !Number.isFinite(i) ? (n.push(`${t}: must be a number`), r.fallback) : r.integer && !Number.isInteger(i) ? (n.push(`${t}: must be a whole number`), r.fallback) : r.min !== void 0 && i < r.min ? (n.push(`${t}: must be at least ${r.min}`), r.fallback) : r.max !== void 0 && i > r.max ? (n.push(`${t}: must be at most ${r.max}`), r.fallback) : i;
 }
-function U(e, t, n, r) {
+function H(e, t, n, r) {
 	let i = e[t];
 	return i === void 0 ? r : typeof i == "boolean" ? i : (n.push(`${t}: must be true or false`), r);
 }
-function W(e, t, n, r, i) {
+function U(e, t, n, r, i) {
 	let a = e[t];
 	return a === void 0 ? i : typeof a != "string" || !n.has(a) ? (r.push(`${t}: must be one of ${[...n].join(", ")}`), i) : a;
 }
-function tc(e, t) {
-	let n = e.hosts;
-	if (n === void 0) return [...io];
-	if (!Array.isArray(n) || n.length === 0) return t.push("hosts: must be a non-empty list of https origins"), [...io];
-	let r = [];
-	for (let [e, i] of n.entries()) {
-		if (typeof i != "string") {
-			t.push(`hosts[${e}]: must be a string`);
-			continue;
-		}
-		let n;
-		try {
-			n = new URL(i);
-		} catch {
-			t.push(`hosts[${e}]: "${i}" is not a URL`);
-			continue;
-		}
-		n.protocol !== "https:" || n.pathname !== "/" || n.search || n.hash ? t.push(`hosts[${e}]: must be a bare https origin such as https://data2.weatherwise.app`) : r.push(n.origin);
-	}
-	return r.length > 0 ? r : [...io];
-}
-function nc(e, t) {
-	let n = e.alert_zones, r;
-	if (n == null || n === "") return [];
-	if (typeof n == "string") r = n.split(/[\s,]+/).filter((e) => e !== "");
-	else if (Array.isArray(n)) r = n;
-	else return t.push("alert_zones: must be a list of UGC codes such as TXZ119"), [];
-	let i = [];
-	for (let [e, n] of r.entries()) typeof n != "string" || !cr.test(n.trim().toUpperCase()) ? t.push(`alert_zones[${e}]: "${String(n)}" is not a UGC code such as TXZ119 or TXC113`) : i.push(n.trim().toUpperCase());
-	return i;
-}
-function rc(e) {
-	let t = [];
-	if (!ec(e)) return { errors: ["configuration must be a mapping"] };
-	for (let n of Object.keys(e)) rs.has(n) || t.push(`${n}: unknown option`);
-	e.title !== void 0 && typeof e.title != "string" && t.push("title: must be a string");
-	let n = H(e, "latitude", t, {
-		min: -90,
-		max: 90,
-		required: !0
-	}), r = H(e, "longitude", t, {
-		min: -180,
-		max: 180,
-		required: !0
-	}), i = W(e, "view", is, t, "metro"), a = H(e, "zoom", t, {
-		min: 1,
-		max: 18,
-		fallback: ro[i]
-	}), o = { params: {} };
-	if (e.map_url !== void 0 && e.map_url !== null && e.map_url !== "") {
-		let n = typeof e.map_url == "string" ? ns(e.map_url) : "must be a string";
-		typeof n == "string" ? t.push(`map_url: ${n}`) : o = n;
-	}
-	let s = o.mode ?? "RADAR";
-	e.map_mode !== void 0 && (typeof e.map_mode != "string" || !us.has(e.map_mode) ? t.push(`map_mode: must be one of ${oo.join(", ")}`) : s = e.map_mode);
-	let c = { ...o.params };
-	if (e.map_params !== void 0 && e.map_params !== null) {
-		if (!ec(e.map_params)) t.push("map_params: must be a mapping of WeatherWise URL parameters");
-		else for (let [n, r] of Object.entries(e.map_params)) uo(n) ? typeof r != "string" && typeof r != "number" || !lo.test(String(r)) ? t.push(`map_params.${n}: must be a plain token`) : c[n] = String(r) : t.push(`map_params.${n}: not a supported parameter`);
-	}
-	for (let { option: n, param: r, mode: i } of ds) {
-		let a = e[n];
-		a != null && a !== "" && (typeof a != "string" || !lo.test(a) ? t.push(`${n}: must be a plain token`) : i === s && (c[r] = a));
-	}
-	let l = U(e, "map_url_camera", t, !1) && o.camera !== void 0 ? o.camera : void 0, u = "USA";
-	e.alert_country !== void 0 && (typeof e.alert_country != "string" || !lr.test(e.alert_country) ? t.push("alert_country: must be an upper-case country token such as USA") : u = e.alert_country);
-	let d = {
-		title: typeof e.title == "string" ? e.title : void 0,
-		latitude: n ?? 0,
-		longitude: r ?? 0,
-		view: i,
-		zoom: l?.zoom ?? a ?? ro[i],
-		map_mode: s,
-		map_latitude: l?.latitude ?? n ?? 0,
-		map_longitude: l?.longitude ?? r ?? 0,
-		map_params: c,
-		show_map: U(e, "show_map", t, !0),
-		map_height: H(e, "map_height", t, {
-			min: 120,
-			max: 4e3,
-			integer: !0,
-			fallback: 480
-		}) ?? 480,
-		map_reload_minutes: H(e, "map_reload_minutes", t, {
-			min: 0,
-			max: 1440,
-			integer: !0,
-			fallback: 0
-		}) ?? 0,
-		map_interactive: U(e, "map_interactive", t, !1),
-		map_ui: U(e, "map_ui", t, !1),
-		map_autoplay: U(e, "map_autoplay", t, !0),
-		show_conditions: U(e, "show_conditions", t, !0),
-		show_hourly: U(e, "show_hourly", t, !0),
-		hourly_count: H(e, "hourly_count", t, {
-			min: 1,
-			max: 48,
-			integer: !0,
-			fallback: 12
-		}) ?? 12,
-		show_daily: U(e, "show_daily", t, !1),
-		daily_count: H(e, "daily_count", t, {
-			min: 1,
-			max: 16,
-			integer: !0,
-			fallback: 5
-		}) ?? 5,
-		model: W(e, "model", as, t, "ecmwf_ifs025"),
-		temperature_unit: W(e, "temperature_unit", os, t, "fahrenheit"),
-		wind_speed_unit: W(e, "wind_speed_unit", ss, t, "mph"),
-		precipitation_unit: W(e, "precipitation_unit", cs, t, "inch"),
-		refresh_minutes: H(e, "refresh_minutes", t, {
-			min: 10,
-			max: 1440,
-			integer: !0,
-			fallback: 30
-		}) ?? 30,
-		hosts: tc(e, t),
-		layout: W(e, "layout", ls, t, "strips"),
-		show_alerts: U(e, "show_alerts", t, !0),
-		alerts_refresh_minutes: H(e, "alerts_refresh_minutes", t, {
-			min: 2,
-			max: 60,
-			integer: !0,
-			fallback: 5
-		}) ?? 5,
-		alerts_max: H(e, "alerts_max", t, {
-			min: 1,
-			max: 10,
-			integer: !0,
-			fallback: 3
-		}) ?? 3,
-		alerts_include_outlooks: U(e, "alerts_include_outlooks", t, !1),
-		alert_zones: nc(e, t),
-		alert_country: u
-	};
-	return t.length > 0 ? { errors: t } : {
-		config: d,
-		errors: t
-	};
-}
-function ic(e) {
-	return e.show_conditions || e.show_hourly || e.show_daily;
-}
 // src/conditions.ts
-var ac = {
+var ss = {
 	"clear-day": "Clear",
 	"clear-night": "Clear",
 	"partly-cloudy-day": "Partly cloudy",
@@ -1174,7 +1007,7 @@ var ac = {
 	hail: "Thunderstorm with hail",
 	unknown: "Unknown"
 };
-function G(e, t) {
+function W(e, t) {
 	let n = t !== !1, r;
 	switch (e) {
 		case 0:
@@ -1229,10 +1062,10 @@ function G(e, t) {
 	}
 	return {
 		key: r,
-		label: ac[r]
+		label: ss[r]
 	};
 }
-function oc(e) {
+function cs(e) {
 	return e === null || !Number.isFinite(e) ? "" : [
 		"N",
 		"NE",
@@ -1245,17 +1078,17 @@ function oc(e) {
 	][Math.round((e % 360 + 360) % 360 / 45) % 8] ?? "";
 }
 // src/editor-form.ts
-var K = (e) => ({
+var G = (e) => ({
 	name: "",
 	type: "grid",
 	flatten: !0,
 	schema: e
-}), sc = [
+}), ls = [
 	{
 		name: "title",
 		selector: { text: {} }
 	},
-	K([{
+	G([{
 		name: "latitude",
 		required: !0,
 		selector: { number: {
@@ -1274,7 +1107,7 @@ var K = (e) => ({
 			mode: "box"
 		} }
 	}]),
-	K([{
+	G([{
 		name: "view",
 		selector: { select: {
 			mode: "dropdown",
@@ -1301,7 +1134,7 @@ var K = (e) => ({
 		flatten: !0,
 		title: "Map",
 		schema: [
-			K([
+			G([
 				{
 					name: "show_map",
 					selector: { boolean: {} }
@@ -1347,7 +1180,7 @@ var K = (e) => ({
 					} }
 				}
 			]),
-			K([
+			G([
 				{
 					name: "composite_product",
 					selector: { select: {
@@ -1491,11 +1324,11 @@ var K = (e) => ({
 				name: "map_url",
 				selector: { text: {} }
 			},
-			K([{
+			G([{
 				name: "map_url_camera",
 				selector: { boolean: {} }
 			}]),
-			K([{
+			G([{
 				name: "map_height",
 				selector: { number: {
 					min: 120,
@@ -1520,7 +1353,7 @@ var K = (e) => ({
 		flatten: !0,
 		title: "Forecast",
 		schema: [
-			K([
+			G([
 				{
 					name: "show_conditions",
 					selector: { boolean: {} }
@@ -1547,7 +1380,7 @@ var K = (e) => ({
 					} }
 				}
 			]),
-			K([
+			G([
 				{
 					name: "hourly_count",
 					selector: { number: {
@@ -1574,7 +1407,7 @@ var K = (e) => ({
 					} }
 				}
 			]),
-			K([
+			G([
 				{
 					name: "model",
 					selector: { select: {
@@ -1623,14 +1456,14 @@ var K = (e) => ({
 		flatten: !0,
 		title: "Alerts",
 		schema: [
-			K([{
+			G([{
 				name: "show_alerts",
 				selector: { boolean: {} }
 			}, {
 				name: "alerts_include_outlooks",
 				selector: { boolean: {} }
 			}]),
-			K([{
+			G([{
 				name: "alerts_max",
 				selector: { number: {
 					min: 1,
@@ -1646,7 +1479,7 @@ var K = (e) => ({
 					unit_of_measurement: "min"
 				} }
 			}]),
-			K([{
+			G([{
 				name: "alert_zones",
 				selector: { text: {} }
 			}, {
@@ -1655,7 +1488,7 @@ var K = (e) => ({
 			}])
 		]
 	}
-], cc = {
+], us = {
 	title: "Title",
 	latitude: "Latitude",
 	longitude: "Longitude",
@@ -1692,7 +1525,7 @@ var K = (e) => ({
 	alerts_refresh_minutes: "Alert refresh interval",
 	alert_zones: "Zone codes (optional)",
 	alert_country: "Warnings feed country"
-}, lc = {
+}, ds = {
 	layout: "Strips show one tile per hour and day. Report shows tables with feels-like, rain amount, wind, humidity, sunrise and sunset.",
 	show_alerts: "Warnings, watches, advisories, and statements from the WeatherWise warnings feed that cover this point, matched by polygon or by the zone codes below.",
 	alerts_include_outlooks: "Off by default: Hazardous Weather Outlooks, Hydrologic Outlooks, and Short Term Forecasts are routine products, not hazards.",
@@ -1711,15 +1544,8 @@ var K = (e) => ({
 	map_reload_minutes: "0 never reloads. A periodic reload guards a kiosk against a stuck embedded page.",
 	refresh_minutes: "Minimum 10 minutes. Forecast data is modeled, not measured; it changes on model runs, not by the minute."
 };
-function uc() {
-	return {
-		schema: sc,
-		computeLabel: (e) => cc[e.name],
-		computeHelper: (e) => lc[e.name]
-	};
-}
 // src/format.ts
-function dc(e, t, n) {
+function K(e, t, n) {
 	try {
 		return new Intl.DateTimeFormat(n, {
 			hour: "numeric",
@@ -1740,7 +1566,7 @@ function q(e, t, n) {
 		return (/* @__PURE__ */ new Date(e * 1e3)).toISOString().slice(11, 16);
 	}
 }
-function el(e, t, n) {
+function ec(e, t, n) {
 	try {
 		return new Intl.DateTimeFormat(n, {
 			weekday: "short",
@@ -1750,7 +1576,7 @@ function el(e, t, n) {
 		return (/* @__PURE__ */ new Date(e * 1e3)).toISOString().slice(0, 10);
 	}
 }
-function tl(e, t, n) {
+function tc(e, t, n) {
 	try {
 		return new Intl.DateTimeFormat(n, {
 			weekday: "short",
@@ -1762,34 +1588,30 @@ function tl(e, t, n) {
 		return (/* @__PURE__ */ new Date(e * 1e3)).toISOString().slice(0, 16).replace("T", " ");
 	}
 }
-function nl(e) {
-	let t = Math.round(e / 6e4);
-	return t < 1 ? "just now" : t < 60 ? `${t} min ago` : `${Math.floor(t / 60)} h ${t % 60} min ago`;
-}
 function J(e, t = 0) {
 	return e === null || !Number.isFinite(e) ? "--" : e.toFixed(t);
 }
 // src/icons.ts
-var rl = T`<circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g>`, il = T`<path fill="currentColor" d="M14.5 2.5a9.5 9.5 0 1 0 7 15.6A8 8 0 0 1 14.5 2.5z"/>`, al = T`<path fill="currentColor" d="M6.5 19a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.6 9.1 4 4 0 0 1 17.5 19H6.5z"/>`, ol = T`<path fill="currentColor" d="M9 20a3.5 3.5 0 0 1-.5-6.96A5 5 0 0 1 18.2 12 3.2 3.2 0 0 1 18 20H9z"/>`, sl = (e) => T`<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="${e}" x2="7" y2="${e + 3}"/><line x1="12" y1="${e}" x2="11" y2="${e + 3}"/><line x1="16" y1="${e}" x2="15" y2="${e + 3}"/></g>`, Y = T`<path fill="currentColor" d="M6.5 15a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 16.6 6 3.6 3.6 0 0 1 17.2 15H6.5z"/>`, cl = {
-	"clear-day": rl,
-	"clear-night": il,
-	"partly-cloudy-day": T`<g transform="translate(-3 -3) scale(0.8)">${rl}</g>${ol}`,
-	"partly-cloudy-night": T`<g transform="translate(-2 -3) scale(0.7)">${il}</g>${ol}`,
-	cloudy: al,
-	fog: T`${Y}<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="18" x2="19" y2="18"/><line x1="7" y1="21.5" x2="17" y2="21.5"/></g>`,
-	rain: T`${Y}${sl(18)}`,
-	pouring: T`${Y}${sl(17)}<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="10" y1="21" x2="9.5" y2="23"/><line x1="14" y1="21" x2="13.5" y2="23"/></g>`,
-	sleet: T`${Y}<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="18" x2="7" y2="21"/><line x1="16" y1="18" x2="15" y2="21"/></g><circle cx="12" cy="20" r="1.5" fill="currentColor"/>`,
-	snow: T`${Y}<g fill="currentColor"><circle cx="8" cy="19" r="1.5"/><circle cx="12" cy="21.5" r="1.5"/><circle cx="16" cy="19" r="1.5"/></g>`,
-	thunderstorm: T`${Y}<path fill="currentColor" d="M12.5 15.5 9.5 20h2.5l-1 3.5 3.5-5h-2.5z"/>`,
-	hail: T`${Y}<path fill="currentColor" d="M11 15.5 8.5 19.5h2l-.8 3 3-4.5h-2z"/><circle cx="16" cy="19.5" r="1.6" fill="currentColor"/>`,
-	unknown: T`<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" fill="currentColor">?</text>`
+var nc = E`<circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g>`, rc = E`<path fill="currentColor" d="M14.5 2.5a9.5 9.5 0 1 0 7 15.6A8 8 0 0 1 14.5 2.5z"/>`, ic = E`<path fill="currentColor" d="M6.5 19a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.6 9.1 4 4 0 0 1 17.5 19H6.5z"/>`, ac = E`<path fill="currentColor" d="M9 20a3.5 3.5 0 0 1-.5-6.96A5 5 0 0 1 18.2 12 3.2 3.2 0 0 1 18 20H9z"/>`, oc = (e) => E`<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="${e}" x2="7" y2="${e + 3}"/><line x1="12" y1="${e}" x2="11" y2="${e + 3}"/><line x1="16" y1="${e}" x2="15" y2="${e + 3}"/></g>`, Y = E`<path fill="currentColor" d="M6.5 15a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 16.6 6 3.6 3.6 0 0 1 17.2 15H6.5z"/>`, sc = {
+	"clear-day": nc,
+	"clear-night": rc,
+	"partly-cloudy-day": E`<g transform="translate(-3 -3) scale(0.8)">${nc}</g>${ac}`,
+	"partly-cloudy-night": E`<g transform="translate(-2 -3) scale(0.7)">${rc}</g>${ac}`,
+	cloudy: ic,
+	fog: E`${Y}<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="18" x2="19" y2="18"/><line x1="7" y1="21.5" x2="17" y2="21.5"/></g>`,
+	rain: E`${Y}${oc(18)}`,
+	pouring: E`${Y}${oc(17)}<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="10" y1="21" x2="9.5" y2="23"/><line x1="14" y1="21" x2="13.5" y2="23"/></g>`,
+	sleet: E`${Y}<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="18" x2="7" y2="21"/><line x1="16" y1="18" x2="15" y2="21"/></g><circle cx="12" cy="20" r="1.5" fill="currentColor"/>`,
+	snow: E`${Y}<g fill="currentColor"><circle cx="8" cy="19" r="1.5"/><circle cx="12" cy="21.5" r="1.5"/><circle cx="16" cy="19" r="1.5"/></g>`,
+	thunderstorm: E`${Y}<path fill="currentColor" d="M12.5 15.5 9.5 20h2.5l-1 3.5 3.5-5h-2.5z"/>`,
+	hail: E`${Y}<path fill="currentColor" d="M11 15.5 8.5 19.5h2l-.8 3 3-4.5h-2z"/><circle cx="16" cy="19.5" r="1.6" fill="currentColor"/>`,
+	unknown: E`<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" fill="currentColor">?</text>`
 };
 function X(e, t = 24) {
-	return T`<svg viewBox="0 0 24 24" width="${t}" height="${t}" aria-hidden="true">${cl[e]}</svg>`;
+	return E`<svg viewBox="0 0 24 24" width="${t}" height="${t}" aria-hidden="true">${sc[e]}</svg>`;
 }
 // src/styles.ts
-var ll = o`
+var cc = e`
   :host {
     --wwc-bg: var(--ha-card-background, var(--card-background-color, #14161c));
     --wwc-text: var(--primary-text-color, #e9e9ee);
@@ -1802,7 +1624,7 @@ var ll = o`
     --wwc-radius: var(--ha-card-border-radius, 12px);
   }
 `;
-// \0@oxc-project+runtime@0.163.0/helpers/esm/decorate.js
+// \0@oxc-project+runtime@0.164.0/helpers/esm/decorate.js
 function Z(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -1810,16 +1632,178 @@ function Z(e, t, n, r) {
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
 // src/weatherwise-card.ts
-var ul, Q = 6e4, dl = 2;
-function eu(e) {
-	return e instanceof ua ? e.attempts.join("; ") : e.message;
+var lc, Q = 6e4, uc = 2;
+function dc(e) {
+	return e instanceof ia ? e.attempts.join("; ") : e.message;
 }
-var $ = class extends M {
+var $ = class extends P {
 	constructor(...e) {
 		super(...e), this.loading = !1, this.now = Date.now(), this.mapGeneration = 0, this.unresolvedAlerts = [], this.forecastKey = "", this.alertsKey = "", this.alertsLoading = !1, this.geometryCache = /* @__PURE__ */ new Map();
 	}
 	setConfig(e) {
-		let t = rc(e);
+		let t = function(e) {
+			let t = [];
+			if (!os(e)) return { errors: ["configuration must be a mapping"] };
+			for (let n of Object.keys(e)) co.has(n) || t.push(`${n}: unknown option`);
+			e.title !== void 0 && typeof e.title != "string" && t.push("title: must be a string");
+			let n = V(e, "latitude", t, {
+				min: -90,
+				max: 90,
+				required: !0
+			}), r = V(e, "longitude", t, {
+				min: -180,
+				max: 180,
+				required: !0
+			}), i = U(e, "view", lo, t, "metro"), a = V(e, "zoom", t, {
+				min: 1,
+				max: 18,
+				fallback: ua[i]
+			}), o = { params: {} };
+			if (e.map_url !== void 0 && e.map_url !== null && e.map_url !== "") {
+				let n = typeof e.map_url == "string" ? function(e) {
+					let t;
+					try {
+						t = new URL(e.trim());
+					} catch {
+						return "is not a URL";
+					}
+					if (t.origin !== "https://web.weatherwise.app") return `must start with ${eo}`;
+					let n = new URLSearchParams(t.hash.replace(/^#/, "")), r = { params: {} }, i = n.get("m")?.toUpperCase();
+					if (i !== void 0) {
+						if (!to.includes(i)) return `has an unknown mode "${i}"`;
+						r.mode = i;
+					}
+					let a = n.get("map");
+					if (a !== null) {
+						let [e, t, n] = a.split("/").map(Number);
+						e !== void 0 && t !== void 0 && n !== void 0 && Number.isFinite(e) && Number.isFinite(t) && Number.isFinite(n) && e >= 1 && e <= 18 && Math.abs(t) <= 90 && Math.abs(n) <= 180 && (r.camera = {
+							zoom: e,
+							latitude: t,
+							longitude: n
+						});
+					}
+					for (let [e, t] of n.entries()) e !== "mn" && ao(e) && io.test(t) && (r.params[e] = t);
+					return r;
+				}(e.map_url) : "must be a string";
+				typeof n == "string" ? t.push(`map_url: ${n}`) : o = n;
+			}
+			let s = o.mode ?? "RADAR";
+			e.map_mode !== void 0 && (typeof e.map_mode != "string" || !is.has(e.map_mode) ? t.push(`map_mode: must be one of ${to.join(", ")}`) : s = e.map_mode);
+			let c = { ...o.params };
+			if (e.map_params !== void 0 && e.map_params !== null) {
+				if (!os(e.map_params)) t.push("map_params: must be a mapping of WeatherWise URL parameters");
+				else for (let [n, r] of Object.entries(e.map_params)) ao(n) ? typeof r != "string" && typeof r != "number" || !io.test(String(r)) ? t.push(`map_params.${n}: must be a plain token`) : c[n] = String(r) : t.push(`map_params.${n}: not a supported parameter`);
+			}
+			for (let { option: n, param: r, mode: i } of as) {
+				let a = e[n];
+				a != null && a !== "" && (typeof a != "string" || !io.test(a) ? t.push(`${n}: must be a plain token`) : i === s && (c[r] = a));
+			}
+			let l = H(e, "map_url_camera", t, !1) && o.camera !== void 0 ? o.camera : void 0, u = "USA";
+			e.alert_country !== void 0 && (typeof e.alert_country != "string" || !or.test(e.alert_country) ? t.push("alert_country: must be an upper-case country token such as USA") : u = e.alert_country);
+			let d = {
+				title: typeof e.title == "string" ? e.title : void 0,
+				latitude: n ?? 0,
+				longitude: r ?? 0,
+				view: i,
+				zoom: l?.zoom ?? a ?? ua[i],
+				map_mode: s,
+				map_latitude: l?.latitude ?? n ?? 0,
+				map_longitude: l?.longitude ?? r ?? 0,
+				map_params: c,
+				show_map: H(e, "show_map", t, !0),
+				map_height: V(e, "map_height", t, {
+					min: 120,
+					max: 4e3,
+					integer: !0,
+					fallback: 480
+				}) ?? 480,
+				map_reload_minutes: V(e, "map_reload_minutes", t, {
+					min: 0,
+					max: 1440,
+					integer: !0,
+					fallback: 0
+				}) ?? 0,
+				map_interactive: H(e, "map_interactive", t, !1),
+				map_ui: H(e, "map_ui", t, !1),
+				map_autoplay: H(e, "map_autoplay", t, !0),
+				show_conditions: H(e, "show_conditions", t, !0),
+				show_hourly: H(e, "show_hourly", t, !0),
+				hourly_count: V(e, "hourly_count", t, {
+					min: 1,
+					max: 48,
+					integer: !0,
+					fallback: 12
+				}) ?? 12,
+				show_daily: H(e, "show_daily", t, !1),
+				daily_count: V(e, "daily_count", t, {
+					min: 1,
+					max: 16,
+					integer: !0,
+					fallback: 5
+				}) ?? 5,
+				model: U(e, "model", uo, t, "ecmwf_ifs025"),
+				temperature_unit: U(e, "temperature_unit", es, t, "fahrenheit"),
+				wind_speed_unit: U(e, "wind_speed_unit", ts, t, "mph"),
+				precipitation_unit: U(e, "precipitation_unit", ns, t, "inch"),
+				refresh_minutes: V(e, "refresh_minutes", t, {
+					min: 10,
+					max: 1440,
+					integer: !0,
+					fallback: 30
+				}) ?? 30,
+				hosts: function(e, t) {
+					let n = e.hosts;
+					if (n === void 0) return [...da];
+					if (!Array.isArray(n) || n.length === 0) return t.push("hosts: must be a non-empty list of https origins"), [...da];
+					let r = [];
+					for (let [e, i] of n.entries()) {
+						if (typeof i != "string") {
+							t.push(`hosts[${e}]: must be a string`);
+							continue;
+						}
+						let n;
+						try {
+							n = new URL(i);
+						} catch {
+							t.push(`hosts[${e}]: "${i}" is not a URL`);
+							continue;
+						}
+						n.protocol !== "https:" || n.pathname !== "/" || n.search || n.hash ? t.push(`hosts[${e}]: must be a bare https origin such as https://data2.weatherwise.app`) : r.push(n.origin);
+					}
+					return r.length > 0 ? r : [...da];
+				}(e, t),
+				layout: U(e, "layout", rs, t, "strips"),
+				show_alerts: H(e, "show_alerts", t, !0),
+				alerts_refresh_minutes: V(e, "alerts_refresh_minutes", t, {
+					min: 2,
+					max: 60,
+					integer: !0,
+					fallback: 5
+				}) ?? 5,
+				alerts_max: V(e, "alerts_max", t, {
+					min: 1,
+					max: 10,
+					integer: !0,
+					fallback: 3
+				}) ?? 3,
+				alerts_include_outlooks: H(e, "alerts_include_outlooks", t, !1),
+				alert_zones: function(e, t) {
+					let n = e.alert_zones, r;
+					if (n == null || n === "") return [];
+					if (typeof n == "string") r = n.split(/[\s,]+/).filter((e) => e !== "");
+					else if (Array.isArray(n)) r = n;
+					else return t.push("alert_zones: must be a list of UGC codes such as TXZ119"), [];
+					let i = [];
+					for (let [e, n] of r.entries()) typeof n != "string" || !ar.test(n.trim().toUpperCase()) ? t.push(`alert_zones[${e}]: "${String(n)}" is not a UGC code such as TXZ119 or TXC113`) : i.push(n.trim().toUpperCase());
+					return i;
+				}(e, t),
+				alert_country: u
+			};
+			return t.length > 0 ? { errors: t } : {
+				config: d,
+				errors: t
+			};
+		}(e);
 		if (!t.config) throw Error(`weatherwise-card configuration:
 - ${t.errors.join("\n- ")}`);
 		this.config = t.config, this.mapGeneration += 1, this.arm();
@@ -1842,7 +1826,11 @@ var $ = class extends M {
 		};
 	}
 	static getConfigForm() {
-		return uc();
+		return {
+			schema: ls,
+			computeLabel: (e) => us[e.name],
+			computeHelper: (e) => ds[e.name]
+		};
 	}
 	static getStubConfig() {
 		return {
@@ -1861,7 +1849,9 @@ var $ = class extends M {
 		if (this.disarm(), this.config && this.isConnected) {
 			if (this.tickTimer = setInterval(() => {
 				this.now = Date.now();
-			}, Q), ic(this.config)) {
+			}, Q), function(e) {
+				return e.show_conditions || e.show_hourly || e.show_daily;
+			}(this.config)) {
 				let e = JSON.stringify([
 					this.config.latitude,
 					this.config.longitude,
@@ -1906,9 +1896,9 @@ var $ = class extends M {
 		this.alertsLoading = !0;
 		let t = this.alertsKey;
 		try {
-			let n = await to(e), r = new Set(n.map((e) => e.id));
+			let n = await ca(e), r = new Set(n.map((e) => e.id));
 			for (let e of this.geometryCache.keys()) r.has(e) || this.geometryCache.delete(e);
-			let { matched: i, unresolved: a } = await ea(n, {
+			let { matched: i, unresolved: a } = await si(n, {
 				latitude: e.latitude,
 				longitude: e.longitude,
 				zones: e.alert_zones,
@@ -1917,7 +1907,7 @@ var $ = class extends M {
 				fetchGeometry: async (t) => {
 					let n = this.geometryCache.get(t);
 					if (n != null) return n;
-					let r = await no(e.hosts, t);
+					let r = await la(e.hosts, t);
 					return this.geometryCache.set(t, r), r;
 				}
 			});
@@ -1925,7 +1915,7 @@ var $ = class extends M {
 			this.alerts = i, this.unresolvedAlerts = a, this.alertsFetchedAt = Date.now(), this.alertsError = void 0;
 		} catch (e) {
 			if (t !== this.alertsKey) return;
-			this.alertsError = eu(e);
+			this.alertsError = dc(e);
 		} finally {
 			this.alertsLoading = !1, this.now = Date.now();
 		}
@@ -1935,12 +1925,12 @@ var $ = class extends M {
 		this.loading = !0;
 		let e = this.forecastKey;
 		try {
-			let t = await eo(this.config);
+			let t = await sa(this.config);
 			if (e !== this.forecastKey) return;
 			this.forecast = t, this.fetchedAt = Date.now(), this.lastError = void 0;
 		} catch (t) {
 			if (e !== this.forecastKey) return;
-			this.lastError = eu(t);
+			this.lastError = dc(t);
 		} finally {
 			this.loading = !1, this.now = Date.now();
 		}
@@ -1950,40 +1940,40 @@ var $ = class extends M {
 	}
 	render() {
 		let e = this.config;
-		return e ? w`
+		return e ? T`
       <div class="card">
         ${this.renderHeader(e)}
-        ${e.show_alerts ? this.renderAlerts(e) : D}
-        ${e.show_map ? this.renderMap(e) : D}
-        ${e.show_hourly ? e.layout === "report" ? this.renderHourlyReport(e) : this.renderHourly(e) : D}
-        ${e.show_daily ? e.layout === "report" ? this.renderDailyReport(e) : this.renderDaily(e) : D}
+        ${e.show_alerts ? this.renderAlerts(e) : O}
+        ${e.show_map ? this.renderMap(e) : O}
+        ${e.show_hourly ? e.layout === "report" ? this.renderHourlyReport(e) : this.renderHourly(e) : O}
+        ${e.show_daily ? e.layout === "report" ? this.renderDailyReport(e) : this.renderDaily(e) : O}
         ${this.renderFooter(e)}
       </div>
-    ` : w`<div class="card"><div class="problems">No configuration</div></div>`;
+    ` : T`<div class="card"><div class="problems">No configuration</div></div>`;
 	}
 	renderAlerts(e) {
 		let t = this.alerts;
-		if (!t || t.length === 0) return D;
+		if (!t || t.length === 0) return O;
 		let n = this.forecast?.timezone, r = this.locale(), i = this.now / 1e3;
-		return w`<div class="alerts" role="list">
+		return T`<div class="alerts" role="list">
       ${t.slice(0, e.alerts_max).map((e) => {
-			let t = e.startsAt === null ? null : e.startsAt / 1e3, a = e.expiresAt === null ? null : e.expiresAt / 1e3, o = t !== null && t > i ? `from ${tl(t, n, r)}` : a === null ? "" : `until ${tl(a, n, r)}`;
-			return w`<div class="alert sig-${e.significance} ${e.emergency ? "emergency" : ""}" role="listitem" title=${e.where ?? ""}>
+			let t = e.startsAt === null ? null : e.startsAt / 1e3, a = e.expiresAt === null ? null : e.expiresAt / 1e3, o = t !== null && t > i ? `from ${tc(t, n, r)}` : a === null ? "" : `until ${tc(a, n, r)}`;
+			return T`<div class="alert sig-${e.significance} ${e.emergency ? "emergency" : ""}" role="listitem" title=${e.where ?? ""}>
           <span class="name">${e.title}</span>
           <span class="until">${o}</span>
-          ${e.what ? w`<span class="what">${e.what}</span>` : D}
+          ${e.what ? T`<span class="what">${e.what}</span>` : O}
         </div>`;
 		})}
     </div>`;
 	}
 	renderAlertStatus() {
 		let e = [];
-		return this.config?.show_alerts && (this.alertsError ? e.push(w`<span class="badge error">alerts unavailable</span><span>${this.alertsError}</span>`) : this.alertsFetchedAt !== void 0 && this.alerts && e.push(w`<span>${this.alerts.length === 0 ? "no local alerts" : `${this.alerts.length} local alert${this.alerts.length === 1 ? "" : "s"}`}</span>`), this.unresolvedAlerts.length > 0 && e.push(w`<span class="badge stale">unresolved</span><span>${this.unresolvedAlerts.map((e) => e.title).join(", ")}: polygon unavailable, not shown</span>`)), e;
+		return this.config?.show_alerts && (this.alertsError ? e.push(T`<span class="badge error">alerts unavailable</span><span>${this.alertsError}</span>`) : this.alertsFetchedAt !== void 0 && this.alerts && e.push(T`<span>${this.alerts.length === 0 ? "no local alerts" : `${this.alerts.length} local alert${this.alerts.length === 1 ? "" : "s"}`}</span>`), this.unresolvedAlerts.length > 0 && e.push(T`<span class="badge stale">unresolved</span><span>${this.unresolvedAlerts.map((e) => e.title).join(", ")}: polygon unavailable, not shown</span>`)), e;
 	}
 	hourlyRows(e) {
 		let t = this.forecast;
 		if (!t) return null;
-		let n = sa(t, Math.floor(this.now / 1e3), e.hourly_count);
+		let n = na(t, Math.floor(this.now / 1e3), e.hourly_count);
 		return n.upcoming.length === 0 ? null : {
 			f: t,
 			rows: n.upcoming
@@ -1991,24 +1981,24 @@ var $ = class extends M {
 	}
 	renderHourlyReport(e) {
 		let t = this.hourlyRows(e);
-		if (!t) return D;
+		if (!t) return O;
 		let { f: n, rows: r } = t, i = this.locale();
-		return w`<div class="report-wrap"><table class="report">
+		return T`<div class="report-wrap"><table class="report">
       <thead><tr>
         <th>Hour</th><th>Conditions</th><th class="num">Temp</th><th class="num">Feels</th>
         <th class="num">Rain</th><th class="num">Amount</th><th>Wind</th><th class="num">Humidity</th>
       </tr></thead>
       <tbody>
         ${r.map((e) => {
-			let t = G(e.weatherCode, e.isDay);
-			return w`<tr>
-            <td>${dc(e.time, n.timezone, i)}</td>
+			let t = W(e.weatherCode, e.isDay);
+			return T`<tr>
+            <td>${K(e.time, n.timezone, i)}</td>
             <td><span class="cond"><span class="icon">${X(t.key, 20)}</span>${t.label}</span></td>
             <td class="num">${J(e.temperature)}${n.units.temperature}</td>
             <td class="num">${J(e.apparentTemperature)}${n.units.temperature}</td>
             <td class="num">${J(e.precipitationProbability)}%</td>
             <td class="num">${J(e.precipitation, 2)} ${n.units.precipitation}</td>
-            <td>${J(e.windSpeed)} ${n.units.windSpeed} ${oc(e.windBearing)}</td>
+            <td>${J(e.windSpeed)} ${n.units.windSpeed} ${cs(e.windBearing)}</td>
             <td class="num">${J(e.humidity)}%</td>
           </tr>`;
 		})}
@@ -2017,18 +2007,18 @@ var $ = class extends M {
 	}
 	renderDailyReport(e) {
 		let t = this.forecast;
-		if (!t || t.daily.length === 0) return D;
+		if (!t || t.daily.length === 0) return O;
 		let n = this.locale();
-		return w`<div class="report-wrap"><table class="report">
+		return T`<div class="report-wrap"><table class="report">
       <thead><tr>
         <th>Day</th><th>Conditions</th><th class="num">High</th><th class="num">Low</th>
         <th class="num">Rain</th><th>Sunrise</th><th>Sunset</th>
       </tr></thead>
       <tbody>
         ${t.daily.slice(0, e.daily_count).map((e) => {
-			let r = G(e.weatherCode, !0);
-			return w`<tr>
-            <td>${el(e.time, t.timezone, n)}</td>
+			let r = W(e.weatherCode, !0);
+			return T`<tr>
+            <td>${ec(e.time, t.timezone, n)}</td>
             <td><span class="cond"><span class="icon">${X(r.key, 20)}</span>${r.label}</span></td>
             <td class="num">${J(e.temperatureMax)}${t.units.temperature}</td>
             <td class="num lo">${J(e.temperatureMin)}${t.units.temperature}</td>
@@ -2041,32 +2031,36 @@ var $ = class extends M {
     </table></div>`;
 	}
 	renderHeader(e) {
-		return w`
+		return T`
       <div class="header">
         <div class="title">${e.title ?? (e.view === "state" ? "State radar" : "Metro radar")}</div>
-        ${e.show_conditions ? this.renderHeadline(e) : D}
+        ${e.show_conditions ? this.renderHeadline(e) : O}
       </div>
     `;
 	}
 	renderHeadline(e) {
 		let t = this.forecast;
-		if (!t) return w`<div class="meta">
-        ${this.lastError ? w`<span class="badge error">unavailable</span><span>${this.lastError}</span>` : w`<span>Loading forecast</span>`}
+		if (!t) return T`<div class="meta">
+        ${this.lastError ? T`<span class="badge error">unavailable</span><span>${this.lastError}</span>` : T`<span>Loading forecast</span>`}
       </div>`;
-		let n = sa(t, Math.floor(this.now / 1e3), e.hourly_count), r = n.current;
-		if (!r) return w`<div class="meta"><span class="badge stale">expired</span><span>Forecast window has passed; waiting for refresh</span></div>`;
-		let i = G(r.weatherCode, r.isDay), a = this.locale(), o = ca([r, ...n.upcoming]);
-		return w`
+		let n = na(t, Math.floor(this.now / 1e3), e.hourly_count), r = n.current;
+		if (!r) return T`<div class="meta"><span class="badge stale">expired</span><span>Forecast window has passed; waiting for refresh</span></div>`;
+		let i = W(r.weatherCode, r.isDay), a = this.locale(), o = function(e) {
+			let t = null;
+			for (let n of e) n.precipitationProbability !== null && (t = t === null ? n.precipitationProbability : Math.max(t, n.precipitationProbability));
+			return t;
+		}([r, ...n.upcoming]);
+		return T`
       <div class="headline">
         <span class="icon" title=${i.label}>${X(i.key, 44)}</span>
         <span class="temp">${J(r.temperature)}${t.units.temperature}</span>
         <div class="details">
           <span>${i.label}</span>
           <span>Feels <b>${J(r.apparentTemperature)}${t.units.temperature}</b></span>
-          <span>Rain <b>${J(r.precipitationProbability)}%</b>${o !== null && o !== r.precipitationProbability ? w` (max ${J(o)}%)` : D}</span>
-          <span>Wind <b>${J(r.windSpeed)} ${t.units.windSpeed}</b> ${oc(r.windBearing)}</span>
+          <span>Rain <b>${J(r.precipitationProbability)}%</b>${o !== null && o !== r.precipitationProbability ? T` (max ${J(o)}%)` : O}</span>
+          <span>Wind <b>${J(r.windSpeed)} ${t.units.windSpeed}</b> ${cs(r.windBearing)}</span>
           <span>Humidity <b>${J(r.humidity)}%</b></span>
-          <span>Valid <b>${dc(r.time, t.timezone, a)}</b></span>
+          <span>Valid <b>${K(r.time, t.timezone, a)}</b></span>
         </div>
       </div>
       ${this.renderStatus(e)}
@@ -2076,15 +2070,18 @@ var $ = class extends M {
 		let t = [];
 		if (this.fetchedAt !== void 0) {
 			let n = this.now - this.fetchedAt;
-			n > e.refresh_minutes * Q * dl && t.push(w`<span class="badge stale">stale</span>`), t.push(w`<span>fetched ${nl(n)}</span>`);
+			n > e.refresh_minutes * Q * uc && t.push(T`<span class="badge stale">stale</span>`), t.push(T`<span>fetched ${function(e) {
+				let t = Math.round(e / 6e4);
+				return t < 1 ? "just now" : t < 60 ? `${t} min ago` : `${Math.floor(t / 60)} h ${t % 60} min ago`;
+			}(n)}</span>`);
 		}
-		return this.lastError && t.push(w`<span class="badge error">refresh failed</span><span>${this.lastError}</span>`), t.push(...this.renderAlertStatus()), w`<div class="meta">${t}</div>`;
+		return this.lastError && t.push(T`<span class="badge error">refresh failed</span><span>${this.lastError}</span>`), t.push(...this.renderAlertStatus()), T`<div class="meta">${t}</div>`;
 	}
 	renderMap(e) {
-		let t = ts(e);
-		return w`
+		let t = so(e);
+		return T`
       <div class="map ${e.map_interactive ? "" : "locked"}" style="height:${e.map_height}px">
-        ${sr(this.mapGeneration, w`<iframe
+        ${ir(this.mapGeneration, T`<iframe
             src=${t}
             title="WeatherWise map"
             referrerpolicy="no-referrer"
@@ -2096,13 +2093,13 @@ var $ = class extends M {
 	}
 	renderHourly(e) {
 		let t = this.hourlyRows(e);
-		if (!t) return D;
+		if (!t) return O;
 		let { f: n, rows: r } = t, i = this.locale();
-		return w`<div class="strip">
+		return T`<div class="strip">
       ${r.map((e) => {
-			let t = G(e.weatherCode, e.isDay);
-			return w`<div class="tile">
-          <span class="when">${dc(e.time, n.timezone, i)}</span>
+			let t = W(e.weatherCode, e.isDay);
+			return T`<div class="tile">
+          <span class="when">${K(e.time, n.timezone, i)}</span>
           <span class="icon" title=${t.label}>${X(t.key, 26)}</span>
           <span>${J(e.temperature)}${n.units.temperature}</span>
           <span class="rain">${J(e.precipitationProbability)}%</span>
@@ -2112,13 +2109,13 @@ var $ = class extends M {
 	}
 	renderDaily(e) {
 		let t = this.forecast;
-		if (!t || t.daily.length === 0) return D;
+		if (!t || t.daily.length === 0) return O;
 		let n = this.locale();
-		return w`<div class="strip">
+		return T`<div class="strip">
       ${t.daily.slice(0, e.daily_count).map((e) => {
-			let r = G(e.weatherCode, !0);
-			return w`<div class="tile">
-          <span class="when">${el(e.time, t.timezone, n)}</span>
+			let r = W(e.weatherCode, !0);
+			return T`<div class="tile">
+          <span class="when">${ec(e.time, t.timezone, n)}</span>
           <span class="icon" title=${r.label}>${X(r.key, 26)}</span>
           <span>${J(e.temperatureMax)}${t.units.temperature} <span class="lo">${J(e.temperatureMin)}${t.units.temperature}</span></span>
           <span class="rain">${J(e.precipitationProbabilityMax)}%</span>
@@ -2128,16 +2125,16 @@ var $ = class extends M {
 	}
 	renderFooter(e) {
 		let t = this.forecast, n = t?.daily[0], r = this.locale();
-		return w`<div class="footer">
+		return T`<div class="footer">
       <span>
-        <a href=${ts(e)} target="_blank" rel="noopener noreferrer">WeatherWise</a>
-        ${t ? w` · ${t.model === "gfs_seamless" ? "GFS" : "ECMWF"} model, grid ${J(t.gridLatitude, 2)}, ${J(t.gridLongitude, 2)}` : D}
+        <a href=${so(e)} target="_blank" rel="noopener noreferrer">WeatherWise</a>
+        ${t ? T` · ${t.model === "gfs_seamless" ? "GFS" : "ECMWF"} model, grid ${J(t.gridLatitude, 2)}, ${J(t.gridLongitude, 2)}` : O}
       </span>
-      ${n && n.sunrise !== null && n.sunset !== null && t ? w`<span>Sunrise ${q(n.sunrise, t.timezone, r)} · Sunset ${q(n.sunset, t.timezone, r)}</span>` : D}
+      ${n && n.sunrise !== null && n.sunset !== null && t ? T`<span>Sunrise ${q(n.sunrise, t.timezone, r)} · Sunset ${q(n.sunset, t.timezone, r)}</span>` : O}
     </div>`;
 	}
 };
-ul = $, ul.styles = [ll, o`
+lc = $, lc.styles = [cc, e`
       :host {
         display: block;
       }
@@ -2370,7 +2367,7 @@ ul = $, ul.styles = [ll, o`
       .report-wrap {
         overflow-x: auto;
       }
-    `], Z([tr({ attribute: !1 })], $.prototype, "config", void 0), Z([N()], $.prototype, "forecast", void 0), Z([N()], $.prototype, "fetchedAt", void 0), Z([N()], $.prototype, "lastError", void 0), Z([N()], $.prototype, "loading", void 0), Z([N()], $.prototype, "now", void 0), Z([N()], $.prototype, "mapGeneration", void 0), Z([N()], $.prototype, "alerts", void 0), Z([N()], $.prototype, "unresolvedAlerts", void 0), Z([N()], $.prototype, "alertsFetchedAt", void 0), Z([N()], $.prototype, "alertsError", void 0), customElements.define("weatherwise-card", $), window.customCards = window.customCards ?? [], window.customCards.push({
+    `], Z([dn({ attribute: !1 })], $.prototype, "config", void 0), Z([F()], $.prototype, "forecast", void 0), Z([F()], $.prototype, "fetchedAt", void 0), Z([F()], $.prototype, "lastError", void 0), Z([F()], $.prototype, "loading", void 0), Z([F()], $.prototype, "now", void 0), Z([F()], $.prototype, "mapGeneration", void 0), Z([F()], $.prototype, "alerts", void 0), Z([F()], $.prototype, "unresolvedAlerts", void 0), Z([F()], $.prototype, "alertsFetchedAt", void 0), Z([F()], $.prototype, "alertsError", void 0), customElements.define("weatherwise-card", $), window.customCards = window.customCards ?? [], window.customCards.push({
 	type: "weatherwise-card",
 	name: "WeatherWise Card",
 	description: "Embedded WeatherWise radar map at metro or state zoom with a modeled-conditions headline, local alerts, and hourly and daily forecast strips or tables. Built for kiosk displays.",
