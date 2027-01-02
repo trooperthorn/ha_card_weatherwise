@@ -2372,5 +2372,5 @@ lc = $, lc.styles = [cc, e`
 	name: "WeatherWise Card",
 	description: "Embedded WeatherWise radar map at metro or state zoom with a modeled-conditions headline, local alerts, and hourly and daily forecast strips or tables. Built for kiosk displays.",
 	documentationURL: "https://github.com/trooperthorn/ha_card_weatherwise"
-}), console.info("%c WEATHERWISE-CARD %c v2026.09.30.4 ", "background: #444; color: #fff; border-radius: 3px 0 0 3px; padding: 2px 0;", "background: #38bdf8; color: #111; border-radius: 0 3px 3px 0; padding: 2px 0;");
+}), console.info("%c WEATHERWISE-CARD %c v2027.01.02.1 ", "background: #444; color: #fff; border-radius: 3px 0 0 3px; padding: 2px 0;", "background: #38bdf8; color: #111; border-radius: 0 3px 3px 0; padding: 2px 0;");
 export { $ as WeatherWiseCard };
